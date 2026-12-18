@@ -40,7 +40,7 @@ python3 tools/check.py
 
 It finds the mistakes that most often break a page: a missing comma or quote in `data.js`, a menu entry pointing at a section that doesn't exist, a link to a missing file, or a file too big for GitHub. If something is wrong, it names the file and line. It should end with `✓ All good`.
 
-**Full text only.** The site used to have a TL;DR / Summary / Full dial; it now always shows the full text. Older text marked `data-l="1"` or `data-l="2"` stays hidden, so don't add new text with those markers. Just write plain paragraphs.
+**Full text only.** The site used to have a TL;DR / Summary / Full dial; it now always shows the full text. Older text marked `data-l="1"` or `data-l="2"` stays hidden, so don't add new text with those markers. Just write plain paragraphs. Publication abstracts are folded by default; visitors click **Abstract** to open one.
 
 ---
 

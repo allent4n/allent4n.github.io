@@ -253,8 +253,10 @@
     venue.appendChild(el("em", { text: p.venue }));
     venue.appendChild(document.createTextNode((p.details ? ", " + p.details : "") + " · " + p.year));
     art.appendChild(venue);
-    var blurb = el("div", { class: "pub-blurb" }, [
-      el("p", null, [el("span", { class: "tag", text: p.abstract ? "Abstract" : "Overview" }), p.abstract || p.overview || p.summary])
+    /* abstract folded by default; readers click "Abstract" to unfold */
+    var blurb = el("details", { class: "pub-blurb" }, [
+      el("summary", null, [el("span", { class: "tag", text: p.abstract ? "Abstract" : "Overview" })]),
+      el("p", { text: p.abstract || p.overview || p.summary })
     ]);
     art.appendChild(blurb);
     var act = el("div", { class: "pub-actions" });

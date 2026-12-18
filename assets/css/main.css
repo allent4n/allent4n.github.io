@@ -518,6 +518,14 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .pub-venue em { color: var(--ink-2); }
 .pub-blurb { font-size: 15.5px; color: var(--ink-2); line-height: 1.6; margin: 0 0 12px; max-width: 78ch; }
 .pub-blurb .tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-right: 8px; }
+.pub-blurb > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; border-radius: 4px; user-select: none; }
+.pub-blurb > summary::-webkit-details-marker { display: none; }
+.pub-blurb > summary::before { content: ""; width: 0; height: 0; border-left: 5px solid var(--muted); border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform .15s; }
+.pub-blurb[open] > summary::before { transform: rotate(90deg); }
+.pub-blurb > summary:hover .tag, .pub-blurb > summary:focus-visible .tag { color: var(--accent); }
+.pub-blurb > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pub-blurb > summary .tag { margin-right: 0; }
+.pub-blurb > p { margin: 6px 0 0; }
 .pub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pa { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 550; text-decoration: none; cursor: pointer; transition: all .15s; }
 .pa:hover { color: var(--ink); border-color: var(--ink-2); background: var(--surface); }
