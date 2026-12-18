@@ -123,13 +123,9 @@
   var home = document.body.getAttribute("data-home") || "";
   var pageKey = document.body.getAttribute("data-page") || "home";
   var thisPage = NAV.filter(function (p) { return p.page === pageKey; })[0];
-  var ICONS = {
-    home: "M4.5 10.5 12 4.5l7.5 6V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z",
-    projects: "M9.5 3.5h5M10.5 3.5v5.2L5.3 17.4A1.8 1.8 0 0 0 6.8 20h10.4a1.8 1.8 0 0 0 1.5-2.6l-5.2-8.7V3.5M7.6 14h8.8",
-    travel: "M20.5 3.5 3.5 10.4l6.6 2.4m10.4-9.3-6.9 17-3.5-7.7m10.4-9.3L10.1 12.8"
-  };
+  /* page icons are pixel art in assets/img/icons/ (drawn by tools/pixel_icons.py) */
   function icon(name, cls) {
-    return svg("svg", { viewBox: "0 0 24 24", class: cls || "nav-icon", "aria-hidden": "true", focusable: "false" }, [svg("path", { d: ICONS[name] || "" })]);
+    return el("img", { src: home + "assets/img/icons/" + name + ".svg", class: cls || "nav-icon", alt: "", width: "24", height: "24", "aria-hidden": "true" });
   }
   function pageHref(p) { return p.page === pageKey ? "#top" : (home + p.href) || "./"; }
   function sectionHref(p, s) { return (p.page === pageKey ? "" : home + p.href) + "#" + s.id; }
@@ -179,7 +175,7 @@
   if (mobileNav) {
     mobileNav.appendChild(tree("mn-tree", true));
     if (L0.cv) mobileNav.appendChild(el("a", { class: "btn btn-sm mn-cv", href: home + L0.cv, target: "_blank", rel: "noopener" }, [
-      svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, [svg("path", { d: "M12 4.5v10m0 0-4-4m4 4 4-4M5.5 19.5h13" })]), "CV (PDF)"
+      svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, [svg("path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" })]), "CV (PDF)"
     ]));
   }
 
