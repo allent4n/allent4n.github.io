@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://allent4n.github.io/sitemap.xml

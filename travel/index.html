@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-detail="3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Travels · Zusheng (Allen) Tan</title>
+  <meta name="description" content="Photos, short videos and notes from Zusheng (Allen) Tan's travels, with a map of every trip from home in Hong Kong.">
+  <meta name="author" content="Zusheng (Allen) Tan">
+  <!-- Hidden for now: not in the menus or sitemap, and search engines are asked not to index it. -->
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f4e6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202025" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://allent4n.github.io/travel/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Travels · Zusheng (Allen) Tan">
+  <meta property="og:description" content="Photos, short videos and notes from the road. Out of office, still multimodal.">
+  <meta property="og:url" content="https://allent4n.github.io/travel/">
+  <meta property="og:image" content="https://allent4n.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/Inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/travel.css">
+
+  <script>
+    /* Apply the saved theme before first paint (no flash). */
+    (function () {
+      try {
+        var d = document.documentElement;
+        var t = localStorage.getItem("zt-theme");
+        if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        d.classList.add("js");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="page-travel" data-page="travel" data-home="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<div class="layout">
+  <!-- ============ Phone bar (small screens) ============ -->
+  <header class="navbar" id="siteHeader">
+    <div class="navbar-inner">
+      <a class="brand" href="../" aria-label="Zusheng Tan, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="5" width="9" height="3.2" rx="1.6" fill="var(--m-text)"/>
+          <rect x="3" y="11" width="9" height="3.2" rx="1.6" fill="var(--m-image)"/>
+          <rect x="3" y="17" width="9" height="3.2" rx="1.6" fill="var(--m-video)"/>
+          <rect x="3" y="23" width="9" height="3.2" rx="1.6" fill="var(--m-audio)"/>
+          <path d="M13 6.6 C19 6.6 18 16 24 16 M13 12.6 C17 12.6 18 16 24 16 M13 18.6 C17 18.6 18 16 24 16 M13 24.6 C19 24.6 18 16 24 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="26" cy="16" r="3.6" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Zusheng Tan</span>
+      </a>
+      <div class="navbar-actions">
+        <button class="icon-btn" type="button" data-palette aria-label="Search Ctrl K" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Menus are built from `nav` in assets/js/data.js -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu" hidden></nav>
+  </header>
+
+  <!-- ============ Sidebar (large screens) ============ -->
+  <aside class="sidebar" aria-label="Site">
+    <div class="sidebar-section sidebar-title">
+      <a class="brand" href="../" aria-label="Zusheng Tan, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="5" width="9" height="3.2" rx="1.6" fill="var(--m-text)"/>
+          <rect x="3" y="11" width="9" height="3.2" rx="1.6" fill="var(--m-image)"/>
+          <rect x="3" y="17" width="9" height="3.2" rx="1.6" fill="var(--m-video)"/>
+          <rect x="3" y="23" width="9" height="3.2" rx="1.6" fill="var(--m-audio)"/>
+          <path d="M13 6.6 C19 6.6 18 16 24 16 M13 12.6 C17 12.6 18 16 24 16 M13 18.6 C17 18.6 18 16 24 16 M13 24.6 C19 24.6 18 16 24 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="26" cy="16" r="3.6" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Zusheng Tan</span>
+      </a>
+      <div class="sidebar-tools">
+        <button class="icon-btn" type="button" data-palette aria-label="Search Ctrl K" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+      </div>
+    </div>
+    <div class="sidebar-section sidebar-blurb">
+      <p>I'm <a href="../#about">Allen</a>, Chief AI Engineer building multimodal AI, from LLMs that summarize science to sensing for elderly care.</p>
+    </div>
+    <div class="sidebar-section">
+      <nav class="page-nav" id="pageNav" aria-label="Pages"></nav>
+    </div>
+    <div class="sidebar-section sidebar-toc">
+      <p class="sidebar-label" id="tocLabel">On this page</p>
+      <nav class="section-nav" id="sectionNav" aria-labelledby="tocLabel"></nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-section">
+        <nav class="sidebar-links" aria-label="Profiles">
+          <a href="mailto:allentan@ln.hk" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=stTO7pwAAAAJ&amp;hl=en" target="_blank" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 2.5 9.5l9.5 5 9.5-5z"/><path d="M6.5 11.6v4.6c0 1.5 2.5 2.8 5.5 2.8s5.5-1.3 5.5-2.8v-4.6M21.5 9.5v5"/></svg></a>
+          <a href="https://github.com/allent4n" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14"/></svg></a>
+          <a href="https://orcid.org/0009-0003-0720-8576" target="_blank" rel="me noopener" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10.5V16M9 8v.01M12.5 8v8h1.6a4 4 0 0 0 0-8z"/></svg></a>
+          <a href="../assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)" title="CV (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10m0 0-4-4m4 4 4-4M5.5 19.5h13"/></svg></a>
+        </nav>
+      </div>
+      <nav class="sidebar-sub-links" aria-label="More">
+        <a href="../assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">CV</a><span class="divider" aria-hidden="true"></span><a href="../#publications">Papers</a><span class="divider" aria-hidden="true"></span><a href="https://github.com/allent4n" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+  <main id="main" class="main-content">
+    <!-- ============ Travels ============ -->
+    <header class="page-hero" id="top">
+      <h1 id="heroTitle">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="5" width="9" height="3.2" rx="1.6" fill="var(--m-text)"/>
+          <rect x="3" y="11" width="9" height="3.2" rx="1.6" fill="var(--m-image)"/>
+          <rect x="3" y="17" width="9" height="3.2" rx="1.6" fill="var(--m-video)"/>
+          <rect x="3" y="23" width="9" height="3.2" rx="1.6" fill="var(--m-audio)"/>
+          <path d="M13 6.6 C19 6.6 18 16 24 16 M13 12.6 C17 12.6 18 16 24 16 M13 18.6 C17 18.6 18 16 24 16 M13 24.6 C19 24.6 18 16 24 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="26" cy="16" r="3.6" fill="var(--accent)"/>
+        </svg>
+        Travels
+      </h1>
+      <p class="page-sub">Off duty · Travels</p>
+    </header>
+
+    <section class="page-section t-overview" aria-labelledby="heroTitle">
+      <p>Out of office, <em>still multimodal.</em> Photos, short videos and a few notes from places I've been. It's the same mix of images, video and words I study at work, just with better views.</p>
+        <dl class="t-stats">
+          <div><dt>trips</dt><dd data-tstat="trips">0</dd></div>
+          <div><dt>photos</dt><dd data-tstat="photos">0</dd></div>
+          <div><dt>videos</dt><dd data-tstat="videos">0</dd></div>
+          <div><dt>km from home and back</dt><dd data-tstat="km">0</dd></div>
+        </dl>
+        <p class="ph-notice" id="phNotice" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span><strong>Placeholder preview.</strong> The photos, videos, places and dates on this page are samples. The real ones are on the way.</span>
+        </p>
+
+      <div class="postcards" id="postcards" aria-label="Latest trips"></div>
+    </section>
+
+    <!-- ============ Map ============ -->
+    <section class="page-section" id="map" aria-labelledby="mapTitle">
+      <h2 id="mapTitle">Map</h2>
+      <p>Every trip starts in <em>Hong Kong.</em> Each line is a trip from home. Point at a pin to see where it went, and select it to jump to the album.</p>
+      <div class="map-card card">
+        <div class="map-stage" id="mapStage">
+          <canvas id="mapCanvas" aria-hidden="true"></canvas>
+          <svg id="mapArcs" class="map-arcs" aria-hidden="true" focusable="false"></svg>
+          <div class="map-pins" id="mapPins"></div>
+          <div class="map-tip" id="mapTip" aria-hidden="true" hidden></div>
+        </div>
+        <div class="map-foot">
+          <p class="map-legend" aria-hidden="true"><span class="lg-home"><i></i>Home</span><span class="lg-trip"><i></i>Trip</span><span class="lg-route"><i></i>Route</span></p>
+          <p class="map-note" id="mapNote"></p>
+        </div>
+        <ol class="trip-strip" id="tripStrip" aria-label="Trips, newest first"></ol>
+      </div>
+    </section>
+
+    <!-- ============ Albums ============ -->
+    <section class="page-section" id="albums" aria-labelledby="albumsTitle">
+      <h2 id="albumsTitle">Albums</h2>
+      <p>Albums, <em>newest first.</em> Select any photo to see it full screen. Use the arrow keys, or swipe, to move through an album.</p>
+      <div class="album-toolbar">
+        <div class="seg" role="radiogroup" aria-label="Filter trips by year" id="yearSeg"></div>
+        <p class="album-count" id="albumCount" aria-live="polite"></p>
+        <button type="button" class="btn btn-sm" id="surpriseBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.8 0 3-2 4-4.2M16.5 7H20m-2.5-2.5L20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></svg>
+          Surprise me
+        </button>
+      </div>
+      <div class="trip-list" id="tripList"></div>
+    </section>
+
+    <!-- ============ Back to work ============ -->
+    <section class="page-section" id="back" aria-labelledby="backTitle">
+      <h2 id="backTitle">Back to work</h2>
+      <p>Holiday's over. <em>Back to the papers.</em> The research, the interactive demos and every paper with BibTeX are on the main page.</p>
+      <ul class="link-list">
+        <li><a href="../#publications">Read the papers</a></li>
+        <li><a href="../#about">About me</a></li>
+      </ul>
+    </section>
+  </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Zusheng (Allen) Tan · Hand-built with HTML, CSS &amp; vanilla JS · No trackers, no cookies</p>
+      <p class="footer-meta">Last updated <span id="updated">December 2026</span> · Map: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · Press <kbd>?</kbd> for shortcuts · <a href="#top">Back to top ↑</a></p>
+    </footer>
+  </div>
+</div>
+
+  <!-- Photo / video viewer -->
+  <dialog class="viewer" id="viewer" aria-label="Photo and video viewer">
+    <div class="v-top">
+      <p class="v-where"><span class="v-count" id="vCount">1 / 1</span><span class="v-trip" id="vTrip"></span></p>
+      <div class="v-tools">
+        <button type="button" class="v-btn v-play" id="vPlay" aria-pressed="false"><span class="when-paused">▶ Slideshow</span><span class="when-playing">❚❚ Pause</span></button>
+        <button type="button" class="v-btn v-icon" data-close aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="v-stage" id="vStage"></div>
+    <button type="button" class="v-nav v-prev" id="vPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="v-nav v-next" id="vNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="v-foot" aria-live="polite"><p class="v-cap" id="vCap"></p><p class="v-meta" id="vMeta"></p></div>
+  </dialog>
+
+  <!-- Command palette -->
+  <dialog class="palette" id="palette" aria-label="Search and commands">
+    <div class="palette-box">
+      <div class="palette-input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="text" id="paletteInput" placeholder="Jump to a trip, section, paper or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox" aria-label="Results"></ul>
+      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></div>
+    </div>
+  </dialog>
+
+  <!-- Shortcuts -->
+  <dialog class="modal" id="keysDialog" aria-labelledby="keysTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="keysTitle">Keyboard shortcuts</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <dl class="keys">
+        <div><dt><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>K</kbd></dt><dd>Search trips, sections, papers and actions</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next photo in the viewer</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>Toggle light / dark</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>This help</dd></div>
+      </dl>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/js/data.js" defer></script>
+  <script src="trips.js" defer></script>
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/travel.js" defer></script>
+</body>
+</html>

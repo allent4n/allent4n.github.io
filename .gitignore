@@ -1,12 +1,9 @@
-# Ignore the contents of the _site directory
-_site/
+# Your original CV shows your mobile number, so git never uploads it.
+# The site links assets/cv/Zusheng-Tan-CV.pdf, a copy without the number.
+My CV updated final.pdf
 
-# Ignore the directory for local files during development
-local/
+# Photos replaced by tools/portrait.py (kept locally so you can switch back)
+assets/img/*-previous.*
 
-# Ignore the Gemfile that is generated
-Gemfile.lock
-
-# Ingore files created by npm
-node_modules
-package-lock.json
+# Your LinkedIn photo as you saved it; the site uses the cropped copies in assets/img/
+1791984273366.png

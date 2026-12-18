@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en" data-detail="3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projects · Zusheng (Allen) Tan</title>
+  <meta name="description" content="Two funded projects by Zusheng (Allen) Tan: Smart Toilet, deep-learning predictive maintenance funded by the HKSAR Government, and AI for Kids, AI classes for gifted primary pupils funded by the Education Bureau. With a maintenance simulator and five playable AI games.">
+  <meta name="author" content="Zusheng (Allen) Tan">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f4e6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202025" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://allent4n.github.io/projects/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects · Zusheng (Allen) Tan">
+  <meta property="og:description" content="Research that left the lab: a public toilet that asks for repairs before it breaks, and primary pupils learning AI by playing games.">
+  <meta property="og:url" content="https://allent4n.github.io/projects/">
+  <meta property="og:image" content="https://allent4n.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/Inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+
+  <script>
+    /* Apply the saved theme before first paint (no flash). */
+    (function () {
+      try {
+        var d = document.documentElement;
+        var t = localStorage.getItem("zt-theme");
+        if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        d.classList.add("js");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="page-projects" data-page="projects" data-home="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<div class="layout">
+  <!-- ============ Phone bar (small screens) ============ -->
+  <header class="navbar" id="siteHeader">
+    <div class="navbar-inner">
+      <a class="brand" href="../" aria-label="Zusheng Tan, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="5" width="9" height="3.2" rx="1.6" fill="var(--m-text)"/>
+          <rect x="3" y="11" width="9" height="3.2" rx="1.6" fill="var(--m-image)"/>
+          <rect x="3" y="17" width="9" height="3.2" rx="1.6" fill="var(--m-video)"/>
+          <rect x="3" y="23" width="9" height="3.2" rx="1.6" fill="var(--m-audio)"/>
+          <path d="M13 6.6 C19 6.6 18 16 24 16 M13 12.6 C17 12.6 18 16 24 16 M13 18.6 C17 18.6 18 16 24 16 M13 24.6 C19 24.6 18 16 24 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="26" cy="16" r="3.6" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Zusheng Tan</span>
+      </a>
+      <div class="navbar-actions">
+        <button class="icon-btn" type="button" data-palette aria-label="Search Ctrl K" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Menus are built from `nav` in assets/js/data.js -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu" hidden></nav>
+  </header>
+
+  <!-- ============ Sidebar (large screens) ============ -->
+  <aside class="sidebar" aria-label="Site">
+    <div class="sidebar-section sidebar-title">
+      <a class="brand" href="../" aria-label="Zusheng Tan, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="5" width="9" height="3.2" rx="1.6" fill="var(--m-text)"/>
+          <rect x="3" y="11" width="9" height="3.2" rx="1.6" fill="var(--m-image)"/>
+          <rect x="3" y="17" width="9" height="3.2" rx="1.6" fill="var(--m-video)"/>
+          <rect x="3" y="23" width="9" height="3.2" rx="1.6" fill="var(--m-audio)"/>
+          <path d="M13 6.6 C19 6.6 18 16 24 16 M13 12.6 C17 12.6 18 16 24 16 M13 18.6 C17 18.6 18 16 24 16 M13 24.6 C19 24.6 18 16 24 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="26" cy="16" r="3.6" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Zusheng Tan</span>
+      </a>
+      <div class="sidebar-tools">
+        <button class="icon-btn" type="button" data-palette aria-label="Search Ctrl K" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+      </div>
+    </div>
+    <div class="sidebar-section sidebar-blurb">
+      <p>I'm <a href="../#about">Allen</a>, Chief AI Engineer building multimodal AI, from LLMs that summarize science to sensing for elderly care.</p>
+    </div>
+    <div class="sidebar-section">
+      <nav class="page-nav" id="pageNav" aria-label="Pages"></nav>
+    </div>
+    <div class="sidebar-section sidebar-toc">
+      <p class="sidebar-label" id="tocLabel">On this page</p>
+      <nav class="section-nav" id="sectionNav" aria-labelledby="tocLabel"></nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-section">
+        <nav class="sidebar-links" aria-label="Profiles">
+          <a href="mailto:allentan@ln.hk" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=stTO7pwAAAAJ&amp;hl=en" target="_blank" rel="me noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 2.5 9.5l9.5 5 9.5-5z"/><path d="M6.5 11.6v4.6c0 1.5 2.5 2.8 5.5 2.8s5.5-1.3 5.5-2.8v-4.6M21.5 9.5v5"/></svg></a>
+          <a href="https://github.com/allent4n" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14"/></svg></a>
+          <a href="https://orcid.org/0009-0003-0720-8576" target="_blank" rel="me noopener" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10.5V16M9 8v.01M12.5 8v8h1.6a4 4 0 0 0 0-8z"/></svg></a>
+          <a href="../assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)" title="CV (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10m0 0-4-4m4 4 4-4M5.5 19.5h13"/></svg></a>
+        </nav>
+      </div>
+      <nav class="sidebar-sub-links" aria-label="More">
+        <a href="../assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">CV</a><span class="divider" aria-hidden="true"></span><a href="../#publications">Papers</a><span class="divider" aria-hidden="true"></span><a href="https://github.com/allent4n" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+  <main id="main" class="main-content">
+    <!-- ============ Projects ============ -->
+    <header class="page-hero" id="top">
+      <h1 id="heroTitle">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="5" width="9" height="3.2" rx="1.6" fill="var(--m-text)"/>
+          <rect x="3" y="11" width="9" height="3.2" rx="1.6" fill="var(--m-image)"/>
+          <rect x="3" y="17" width="9" height="3.2" rx="1.6" fill="var(--m-video)"/>
+          <rect x="3" y="23" width="9" height="3.2" rx="1.6" fill="var(--m-audio)"/>
+          <path d="M13 6.6 C19 6.6 18 16 24 16 M13 12.6 C17 12.6 18 16 24 16 M13 18.6 C17 18.6 18 16 24 16 M13 24.6 C19 24.6 18 16 24 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="26" cy="16" r="3.6" fill="var(--accent)"/>
+        </svg>
+        Projects
+      </h1>
+      <p class="page-sub">Funded projects · HKSAR Government &amp; Education Bureau</p>
+    </header>
+
+    <section class="page-section p-overview" aria-labelledby="heroTitle">
+      <p>Research that <em>left the lab.</em> Two funded projects where AI had to work outside a paper. On <a href="#smart-toilet">Smart Toilet</a> (2019–2021, Innovation and Technology Fund) I was a research assistant on a system that warns a public toilet's caretakers before a fan or sensor fails. On <a href="#ai-for-kids">AI for Kids</a> (2021–2023, the Education Bureau's Gifted Education Fund) I helped design and teach classes where primary pupils learned AI through games, robots and recognition projects. Both have interactive versions below that run in your browser.</p>
+        <dl class="p-stats">
+          <div><dt>funded projects</dt><dd>2</dd></div>
+          <div><dt>games to play here</dt><dd>5</dd></div>
+          <div><dt>class videos</dt><dd data-pstat="lessons">30</dd></div>
+        </dl>
+
+      <div class="tickets" aria-label="The two projects">
+        <a class="ticket" href="#smart-toilet" style="--tc: var(--t3)">
+          <svg class="ticket-art" viewBox="0 0 240 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="240" height="200" class="ts-wall"/>
+            <path d="M0 104H240M0 119H240M0 134H240M0 149H240M8 104V164M24 104V164M40 104V164M56 104V164M72 104V164M88 104V164M104 104V164M120 104V164M136 104V164M152 104V164M168 104V164M184 104V164M200 104V164M216 104V164M232 104V164" class="ts-tiles"/>
+            <rect y="164" width="240" height="36" class="ts-floor"/>
+            <!-- the four sensors report to the AI -->
+            <g class="ts-traces">
+              <path d="M61 66H66Q72 66 72 60V50Q72 44 78 44H102"/>
+              <path d="M61 122H78Q84 122 84 116V62Q84 56 90 56H102"/>
+              <path d="M179 66H174Q168 66 168 60V50Q168 44 162 44H138"/>
+              <path d="M179 122H162Q156 122 156 116V62Q156 56 150 56H138"/>
+              <path d="M120 77V68"/>
+            </g>
+            <g class="ts-flow">
+              <path d="M61 66H66Q72 66 72 60V50Q72 44 78 44H102"/>
+              <path d="M61 122H78Q84 122 84 116V62Q84 56 90 56H102"/>
+              <path d="M179 66H174Q168 66 168 60V50Q168 44 162 44H138"/>
+              <path d="M179 122H162Q156 122 156 116V62Q156 56 150 56H138"/>
+            </g>
+            <!-- the toilet, with a status screen on the cistern -->
+            <g class="ts-toilet">
+              <rect x="113" y="75" width="14" height="4" rx="2"/>
+              <rect x="98" y="78" width="44" height="28" rx="5"/>
+              <rect x="89" y="107" width="62" height="10" rx="5"/>
+              <path d="M94 117C94 136 104 145 110 149V157H130V149C136 145 146 136 146 117Z"/>
+              <rect x="104" y="156" width="32" height="8" rx="3"/>
+            </g>
+            <rect x="106" y="85" width="28" height="13" rx="3" class="ts-screen"/>
+            <path d="M109.5 94 113 92.5 116.5 93.5 120 90.5 123.5 91.5 127 88.5 130.5 89" class="ts-screen-line"/>
+            <!-- AI chip -->
+            <circle cx="120" cy="50" r="21" class="ts-glow"/>
+            <path d="M112 32v4M120 32v4M128 32v4M112 64v4M128 64v4M98 44h4M98 56h4M138 44h4M138 56h4" class="ts-pins"/>
+            <rect x="102" y="36" width="36" height="28" rx="7" class="ts-chip"/>
+            <text x="120" y="55" text-anchor="middle" class="ts-ai">AI</text>
+            <path d="M149 31l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" class="ts-spark"/>
+            <path d="M89 28l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" class="ts-spark ts-spark-2"/>
+            <!-- sensors: ventilation, temperature, humidity, ammonia -->
+            <g class="ts-sensor" style="--sc: var(--m-audio)" transform="translate(48 66)">
+              <circle r="13"/>
+              <g class="spin"><path d="M0 0C-1.6-3.2-.8-7.4 1.5-8.3C3.5-6.9 2.2-2.7 0 0Z M0 0C3.2-1.6 7.4-.8 8.3 1.5C6.9 3.5 2.7 2.2 0 0Z M0 0C1.6 3.2.8 7.4-1.5 8.3C-3.5 6.9-2.2 2.7 0 0Z M0 0C-3.2 1.6-7.4.8-8.3-1.5C-6.9-3.5-2.7-2.2 0 0Z" class="ts-fill"/></g>
+            </g>
+            <g class="ts-sensor" style="--sc: var(--m-video)" transform="translate(48 122)">
+              <circle r="13"/>
+              <path d="M-2.2 3.2V-5.6a2.2 2.2 0 0 1 4.4 0V3.2" class="ts-line"/><circle cy="5.6" r="3.3" class="ts-fill"/><path d="M0 4V-3" class="ts-line"/>
+            </g>
+            <g class="ts-sensor" style="--sc: var(--m-text)" transform="translate(192 66)">
+              <circle r="13"/>
+              <path d="M0-7.5C2.8-3.9 5.6-1.2 5.6 2.2a5.6 5.6 0 0 1-11.2 0C-5.6-1.2-2.8-3.9 0-7.5Z" class="ts-fill"/>
+            </g>
+            <g class="ts-sensor" style="--sc: var(--m-image)" transform="translate(192 122)">
+              <circle r="13"/>
+              <text y="3.4" text-anchor="middle" class="ts-chem">NH₃</text>
+            </g>
+          </svg>
+          <span class="ticket-body">
+            <span class="ticket-k">HKSAR Government · Innovation and Technology Fund</span>
+            <span class="ticket-title">Smart Toilet</span>
+            <span class="ticket-text">Deep learning that spots a failing fan or sensor early and tells the caretakers in time to fix it.</span>
+            <span class="ticket-meta"><span class="tm-year">2019–2021</span><span>Research Assistant</span></span>
+            <span class="ticket-cta">Watch it predict a failure →</span>
+          </span>
+        </a>
+        <a class="ticket" href="#ai-for-kids" style="--tc: var(--m-image)">
+          <svg class="ticket-art" viewBox="0 0 240 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="240" height="200" class="tk-wall"/>
+            <rect y="166" width="240" height="34" class="tk-floor"/>
+            <path d="M0 9Q120 26 240 9" class="tk-string"/>
+            <g class="tk-flags"><path d="M38 13.6l9 1.5-5.5 7.4Z" style="--fl: var(--m-text)"/><path d="M68 17.2l9 .9-4.9 7.9Z" style="--fl: var(--m-video)"/><path d="M98 18.9l9 .2-4.3 8.2Z" style="--fl: var(--m-image)"/><path d="M128 19.3l9-.3-4 8.3Z" style="--fl: var(--t3)"/><path d="M158 18.2l9-.9-3.6 8.4Z" style="--fl: var(--m-text)"/><path d="M188 15.9l9-1.5-3 8.6Z" style="--fl: var(--m-video)"/></g>
+            <!-- the class screen: the games they learned AI with -->
+            <rect x="60" y="33" width="120" height="58" rx="7" class="tk-frame"/>
+            <rect x="65" y="38" width="110" height="48" rx="3" class="tk-screen"/>
+            <g transform="translate(72 44)">
+              <path d="M12 1v34M24 1v34M1 12h34M1 24h34" class="tk-grid"/>
+              <path d="M3.5 3.5l5 5M8.5 3.5l-5 5M27.5 15.5l5 5M32.5 15.5l-5 5" class="tk-x"/>
+              <circle cx="18" cy="18" r="3.4" class="tk-o"/><circle cx="30" cy="6" r="3.4" class="tk-o"/>
+            </g>
+            <g class="tk-dots"><circle cx="131" cy="62" r="1.8"/><circle cx="138" cy="62" r="1.8"/><circle cx="145" cy="62" r="1.8"/></g>
+            <path d="M118 62 124.5 58.3A7.5 7.5 0 1 0 124.5 65.7Z" class="tk-pac"/>
+            <path d="M152 70v-9a7 7 0 0 1 14 0v9l-2.3-2.2-2.4 2.2-2.3-2.2-2.3 2.2-2.4-2.2z" class="tk-ghost"/>
+            <circle cx="156.5" cy="61" r="1.6" class="tk-eye-w"/><circle cx="161.5" cy="61" r="1.6" class="tk-eye-w"/>
+            <!-- an idea between them -->
+            <g transform="translate(120 115)"><g class="tk-bulb">
+              <path d="M-7.5-14l-3-3M7.5-14l3-3M0-19v-3M-11-7h-4M11-7h4" class="tk-rays"/>
+              <path d="M-4 5h8M-3 8h6M0-14a8 8 0 0 0-5 14.2V3h10V.2A8 8 0 0 0 0-14Z" class="tk-glass"/>
+            </g></g>
+            <!-- pupil 1, coding on a laptop -->
+            <path d="M58 141v-11a20 16 0 0 1 40 0v11Z" class="tk-shirt" style="--shirt: var(--m-text)"/>
+            <path d="M71 115l7 8 7-8" class="tk-collar"/>
+            <circle cx="78" cy="102" r="13" class="tk-skin" style="--skin: #f1c7a4"/>
+            <path d="M64.6 104C63 92 70 87 78 87s15 5 13.4 17c-1.6-4.2-3-7.2-5.4-8.8-3.2 2.6-10.2 3.6-16.2 2.4-2 1.6-3.6 3.6-5.2 6.4Z" class="tk-hair"/>
+            <circle cx="73.5" cy="104" r="1.5" class="tk-ink"/><circle cx="82.5" cy="104" r="1.5" class="tk-ink"/>
+            <path d="M74.5 108.6q3.5 2.8 7 0" class="tk-smile"/>
+            <circle cx="70" cy="108" r="2.1" class="tk-cheek"/><circle cx="86" cy="108" r="2.1" class="tk-cheek"/>
+            <path d="M55 141 60 120h36l5 21Z" class="tk-laptop"/>
+            <text x="78" y="134" text-anchor="middle" class="tk-logo">AI</text>
+            <!-- pupil 2, cheering -->
+            <path d="M174 118c6-5 11-13 14-23" class="tk-arm" style="--shirt: var(--m-video)"/>
+            <circle cx="189.5" cy="91.5" r="4.2" class="tk-skin" style="--skin: #e2ac84"/>
+            <path d="M142 141v-11a20 16 0 0 1 40 0v11Z" class="tk-shirt" style="--shirt: var(--m-video)"/>
+            <path d="M155 115l7 8 7-8" class="tk-collar"/>
+            <circle cx="162" cy="102" r="13" class="tk-skin" style="--skin: #e2ac84"/>
+            <path d="M148.8 101.5c-.8-9 5-14.5 13.2-14.5 8.6 0 14 5.8 13.2 14.5-2.6-3.4-5.2-5.6-8-6.6-1.4 1.8-3.6 2.8-6.2 2.8 1-1 1.6-2 1.8-3.2-4.4 2.4-9.2 4.4-14 7Z" class="tk-hair"/>
+            <path d="M157 103.2q1.6-1.8 3.2 0M163.8 103.2q1.6-1.8 3.2 0" class="tk-smile"/>
+            <path d="M157.5 107.6q4.5 4.4 9 0Z" class="tk-mouth"/>
+            <circle cx="153.8" cy="107.6" r="2.1" class="tk-cheek"/><circle cx="170.2" cy="107.6" r="2.1" class="tk-cheek"/>
+            <path d="M194 74l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z" class="tk-spark"/>
+            <path d="M198 100l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" class="tk-spark"/>
+            <!-- desk, with the robot car they programmed -->
+            <rect x="24" y="140" width="192" height="9" rx="3" class="tk-desk"/>
+            <path d="M36 149v17M204 149v17" class="tk-legs"/>
+            <path d="M72 149v11M84 149v11M156 149v11M168 149v11" class="tk-pupil-legs"/>
+            <path d="M68.5 162.5h7M80.5 162.5h7M152.5 162.5h7M164.5 162.5h7" class="tk-shoes"/>
+            <g transform="translate(116 129)">
+              <rect x="1" y="7" width="7" height="6" rx="2" class="tk-wheel"/><rect x="17" y="7" width="7" height="6" rx="2" class="tk-wheel"/>
+              <rect x="0" y="-2" width="25" height="11" rx="4" class="tk-car"/>
+              <circle cx="27.5" cy="1.5" r="2.6" class="tk-eye"/><circle cx="27.5" cy="6.5" r="2.6" class="tk-eye"/>
+            </g>
+          </svg>
+          <span class="ticket-body">
+            <span class="ticket-k">Education Bureau · Gifted Education Fund</span>
+            <span class="ticket-title">AI for Kids</span>
+            <span class="ticket-text">Primary pupils learning AI by programming games, a robot car and recognition projects.</span>
+            <span class="ticket-meta"><span class="tm-year">2021–2023</span><span>Course advisor &amp; teaching assistant</span></span>
+            <span class="ticket-cta">Play the games →</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ Smart Toilet ============ -->
+    <section class="page-section" id="smart-toilet" aria-labelledby="stTitle">
+      <h2 id="stTitle">Smart Toilet</h2>
+      <p class="p-tagline">A public toilet that <em>asks for repairs before anything breaks.</em></p>
+
+      <div class="p-intro">
+        <div class="p-story">
+          <div>
+            <p>Public toilets have to work all day, and a broken exhaust fan or sensor is usually discovered only after someone complains.</p>
+            <p>Smart Toilet fitted the restroom with IoT sensors for humidity, ammonia, temperature and ventilation, and used a deep learning model to predict failures in modules such as the exhaust fans and the sensors themselves. When it predicts a problem, it notifies the management staff, so repairs or replacements happen in advance instead of after a breakdown.</p>
+            <p>The project ran at Lingnan University from October 2019 to March 2021 with Triple Faith Engineering &amp; Supply Limited as industry partner. It was funded by the HKSAR Government's Innovation and Technology Fund and led by Prof. Eric See-To. I worked on it as a research assistant.</p>
+            <p>The team's model, a convolutional bidirectional LSTM, forecast the equipment's operating and ambient conditions from sensor data collected over 33 days (808 hours) in a Hong Kong public toilet, and it outperformed six traditional machine-learning methods. My later paper, <a href="../#pub-jnca24">FedLSTMA</a>, extended the idea to many facilities at once with federated learning.</p>
+          </div>
+        </div>
+        <dl class="fact-list p-facts">
+          <div><dt>Funded by</dt><dd>HKSAR Government, Innovation and Technology Fund</dd></div>
+          <div><dt>When</dt><dd>Oct 2019 – Mar 2021</dd></div>
+          <div><dt>Where</dt><dd>Lingnan University, with Triple Faith Engineering &amp; Supply Limited</dd></div>
+          <div><dt>Sensors</dt><dd>Humidity, ammonia (NH₃), temperature and ventilation</dd></div>
+          <div><dt>Led by</dt><dd>Prof. Eric See-To</dd></div>
+          <div><dt>My role</dt><dd>Research Assistant</dd></div>
+          <div><dt>Papers</dt><dd><a href="https://doi.org/10.1109/JIOT.2022.3211889" target="_blank" rel="noopener">IEEE IoT Journal 2023</a> (project team) · <a href="../#pub-jnca24">FedLSTMA, JNCA 2024</a> (mine)</dd></div>
+        </dl>
+      </div>
+
+      <!-- Simulator -->
+      <article class="lab card wc" id="wcSim" aria-labelledby="wcTitle">
+        <header class="lab-head">
+          <div>
+            <p class="lab-kicker" style="--tc: var(--t3)"><span class="theme-dot" aria-hidden="true"></span>Simulation · synthetic data</p>
+            <h3 id="wcTitle">Predictive maintenance, slowed down</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="wcPlay" aria-pressed="false"><span class="when-paused">▶ Run</span><span class="when-playing">❚❚ Pause</span></button>
+            <button type="button" class="btn btn-sm" id="wcFast" aria-pressed="false">Fast-forward</button>
+            <button type="button" class="btn btn-sm" id="wcReset">Reset</button>
+          </div>
+        </header>
+        <div class="wc-grid">
+          <div class="wc-left">
+            <div class="wc-plan-wrap">
+              <p class="wc-clock"><span id="wcClock">Day 1 · 08:00</span><span class="wc-svc" id="wcSvc">In service</span></p>
+              <svg id="wcPlan" class="wc-plan" viewBox="0 0 360 290" role="group" aria-label="Floor plan of a public toilet with ventilation, temperature, ammonia and humidity sensors. Each sensor is a button: select one to see its readings."></svg>
+            </div>
+            <div class="wc-break">
+              <label class="field">
+                <span>Break something</span>
+                <select id="wcFault">
+                  <option value="vent">Fan A: worn bearing, airflow falls (slow)</option>
+                  <option value="temp">Fan B: clogged filter, motor overheats (fast)</option>
+                  <option value="nh3">Ammonia sensor: calibration drift</option>
+                  <option value="hum">Humidity: slow leak under the sinks</option>
+                  <option value="any">Surprise me</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-sm wc-inject" id="wcInject">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+                Break it
+              </button>
+            </div>
+            <div class="seg wc-mode" role="radiogroup" aria-label="Maintenance mode">
+              <button type="button" role="radio" aria-checked="true" data-wcmode="ai">Predictive (AI on)</button>
+              <button type="button" role="radio" aria-checked="false" data-wcmode="off">Reactive (AI off)</button>
+            </div>
+          </div>
+          <div class="wc-right">
+            <div class="wc-chart-head">
+              <p class="spark-title" id="wcChartTitle">Exhaust fan A · vibration</p>
+              <p class="wc-status" id="wcStatus" aria-live="polite">Healthy</p>
+            </div>
+            <div class="wc-chart-wrap">
+              <svg id="wcChart" class="wc-chart" viewBox="0 0 560 230" role="img" aria-label="Line chart of the selected sensor's readings over the last 36 hours, with the model's forecast for the next 24 hours and the safe limit."></svg>
+            </div>
+            <div class="legend wc-legend" aria-hidden="true">
+              <span><i style="background: var(--ink)"></i>Readings</span>
+              <span class="lg-fc"><i></i>AI forecast</span>
+              <span class="lg-limit"><i></i>Safe limit</span>
+            </div>
+            <div class="wc-bottom">
+              <div class="wc-phone" aria-labelledby="wcFeedTitle">
+                <p class="wc-phone-head" id="wcFeedTitle"><span class="wc-phone-dot" aria-hidden="true"></span>Maintenance app</p>
+                <ol class="wc-feed" id="wcFeed" aria-live="polite" aria-relevant="additions"></ol>
+              </div>
+              <dl class="evo-stats wc-score" id="wcScore">
+                <div><dt>Fixed before failing</dt><dd id="wcSaved">0</dd></div>
+                <div><dt>Breakdowns</dt><dd id="wcBroke">0</dd></div>
+                <div><dt>Hours broken</dt><dd id="wcDown">0</dd></div>
+                <div><dt>Complaints</dt><dd id="wcComplaints">0</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="wc-foot lab-text">
+          <p>A toy with synthetic data. In the real system a deep learning model (a convolutional bidirectional LSTM) forecast live sensor streams and a naïve Bayes classifier flagged abnormal conditions. Here a simple trend forecast stands in for the model, so you can see the idea: the earlier the warning, the more time there is to repair. Response times and counts are illustrative, not the project's results.</p>
+        </div>
+      </article>
+
+      <!-- How it works -->
+      <ol class="pipeline" aria-label="How it works">
+        <li style="--tc: var(--m-text)">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="5"/><path d="M11 13a13 13 0 0 1 18 0M7 9a19 19 0 0 1 26 0"/><path d="M20 27v7M14 34h12"/></svg>
+          <h3>Sense</h3>
+          <p>Humidity, ammonia, temperature and ventilation sensors stream readings of the air and of how the exhaust fans are running.</p>
+        </li>
+        <li style="--tc: var(--m-image)">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 30 13 24l6 3 7-9"/><path d="M26 18l9-7" stroke-dasharray="3 3"/><path d="M5 35h30"/></svg>
+          <h3>Forecast</h3>
+          <p>A deep learning model predicts where each reading is heading over the next hours.</p>
+        </li>
+        <li style="--tc: var(--m-video)">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 36 33H4Z"/><path d="M20 16v8M20 28v1"/></svg>
+          <h3>Flag</h3>
+          <p>A classifier spots readings drifting towards abnormal before they get there.</p>
+        </li>
+        <li style="--tc: var(--accent)">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="4" width="18" height="32" rx="4"/><path d="M17 31h6"/><path d="M16 14h8M16 19h5"/></svg>
+          <h3>Notify</h3>
+          <p>Management staff get an alert with time to repair or replace the part before it fails.</p>
+        </li>
+      </ol>
+
+      <!-- What came next -->
+      <div class="next-grid">
+        <article class="quest next">
+          <p class="quest-kicker">What came next · my paper · JNCA 2024</p>
+          <h3>FedLSTMA: many facilities, one model</h3>
+          <p>New facilities have too little data of their own, and different organisations can't share raw sensor data. FedLSTMA trains LSTM autoencoders with federated learning and fully homomorphic encryption. Tested on real data from IoT-equipped public toilets, it beat traditional machine learning and carried knowledge over to newly built facilities.</p>
+          <div class="theme-links">
+            <a class="chip-link" href="../#pub-jnca24">Read the paper</a>
+            <a class="chip-link" href="../#fedsim">Run a federated round →</a>
+            <a class="chip-link" href="https://github.com/allent4n/FedLSTMA" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+        <article class="quest next">
+          <p class="quest-kicker">The deployed model · project team · IEEE IoT Journal 2023</p>
+          <h3>Deep-learning-driven proactive maintenance of an IoT smart toilet</h3>
+          <p>The project's own paper: an IoT and cloud platform plus the CBLM forecasting model, deployed in a Hong Kong public toilet. Described as the first proactive-maintenance system for a public sanitary facility.</p>
+          <p class="next-authors">E. W. K. See-To, X. Wang, K.-Y. Lee, M.-L. Wong, H.-N. Dai</p>
+          <div class="theme-links">
+            <a class="chip-link" href="https://doi.org/10.1109/JIOT.2022.3211889" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ AI for Kids ============ -->
+    <section class="page-section" id="ai-for-kids" aria-labelledby="akTitle">
+      <h2 id="akTitle">AI for Kids</h2>
+      <p class="p-tagline">Primary pupils learning AI <em>by playing games they built.</em></p>
+
+      <div class="p-intro">
+        <div class="p-story">
+          <div>
+            <p>AI for Kids taught gifted primary-school pupils artificial intelligence the fun way: by playing.</p>
+            <p>Pupils programmed games such as Pac-Man, noughts and crosses and number guessing. They coded an mBot robot car to follow a line and avoid obstacles, and built deep learning recognition projects, from sorting rubbish into paper, bottles and everything else to a face-recognition attendance system.</p>
+            <p>Lingnan University's Department of Computing and Decision Sciences ran the programme with funding from the Education Bureau's Gifted Education Fund. Prof. Eric See-To led it and Dr. Emily Wang was the main instructor. From 2021 to 2023 I helped design the classes and taught alongside Dr. Wang. I helped pupils when they got stuck, served as a course advisor and generated the NFT certificates pupils received at the end.</p>
+            <p>Each cohort finished with group projects and presentations. Many of the 2021–22 lessons are on YouTube, and you can play five of the games below.</p>
+          </div>
+        </div>
+        <dl class="fact-list p-facts">
+          <div><dt>Funded by</dt><dd>Education Bureau, Gifted Education Fund</dd></div>
+          <div><dt>When</dt><dd>2021 – 2023 (my part)</dd></div>
+          <div><dt>Where</dt><dd>Department of Computing and Decision Sciences, Lingnan University</dd></div>
+          <div><dt>Team</dt><dd>Prof. Eric See-To (programme leader), Dr. Emily Wang (main instructor)</dd></div>
+          <div><dt>My role</dt><dd>Course advisor and teaching assistant</dd></div>
+          <div><dt>Links</dt><dd><a href="https://sites.google.com/view/ai-for-kids-2023/home" target="_blank" rel="noopener">Project website ↗</a> · <a href="https://www.youtube.com/@lingnanaiclasses7671" target="_blank" rel="noopener">YouTube: Lingnan AI Classes ↗</a></dd></div>
+        </dl>
+      </div>
+
+      <!-- Arcade -->
+      <div class="arcade card" id="arcade">
+        <div class="arcade-head">
+          <div>
+            <p class="lab-kicker" style="--tc: var(--m-image)"><span class="theme-dot" aria-hidden="true"></span>Playable · runs in your browser</p>
+            <h3>The AI arcade: <em>five games, five big ideas</em></h3>
+          </div>
+          <p class="arcade-sub">Games and projects from the course, rebuilt so you can play them. Each one shows a different idea in AI.</p>
+        </div>
+        <div class="arcade-tabs" role="tablist" aria-label="Games" id="arcadeTabs">
+          <button type="button" role="tab" id="tab-guess" aria-controls="game-guess" aria-selected="true" data-game="guess">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>
+            <span class="at-name">Guess the number</span><span class="at-short" aria-hidden="true">Guess</span><span class="at-idea">Search</span>
+          </button>
+          <button type="button" role="tab" id="tab-ttt" aria-controls="game-ttt" aria-selected="false" tabindex="-1" data-game="ttt">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+            <span class="at-name">Noughts &amp; crosses</span><span class="at-short" aria-hidden="true">Noughts</span><span class="at-idea">Learning from experience</span>
+          </button>
+          <button type="button" role="tab" id="tab-maze" aria-controls="game-maze" aria-selected="false" tabindex="-1" data-game="maze">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-9a7 7 0 0 1 14 0v9l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2z"/><circle cx="9.5" cy="11" r="1.2"/><circle cx="14.5" cy="11" r="1.2"/></svg>
+            <span class="at-name">Maze chase</span><span class="at-short" aria-hidden="true">Maze</span><span class="at-idea">Pathfinding</span>
+          </button>
+          <button type="button" role="tab" id="tab-robot" aria-controls="game-robot" aria-selected="false" tabindex="-1" data-game="robot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="12" height="12" rx="3"/><path d="M3 8v8M19 8v8M19.5 10h1.5M19.5 14h1.5"/></svg>
+            <span class="at-name">Robot car</span><span class="at-short" aria-hidden="true">Robot</span><span class="at-idea">Sensors &amp; control</span>
+          </button>
+          <button type="button" role="tab" id="tab-sort" aria-controls="game-sort" aria-selected="false" tabindex="-1" data-game="sort">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>
+            <span class="at-name">Trash sorter</span><span class="at-short" aria-hidden="true">Sorter</span><span class="at-idea">Learning from examples</span>
+          </button>
+        </div>
+
+        <!-- 1 · Guess the number -->
+        <div class="game" id="game-guess" role="tabpanel" aria-labelledby="tab-guess" tabindex="0">
+          <div class="game-stage" id="guessStage"></div>
+          <div class="game-side">
+            <p class="game-k">The AI idea · Search</p>
+            <h4 class="game-title">Guess the number</h4>
+            <div class="game-text">
+              <p>Guess the number was one of the pupils' first Python programs: pick a random integer with Python's random library, then answer each guess with higher or lower. Played the other way round, it shows a core idea in AI, search: a good strategy beats luck. Binary search needs at most ⌈log₂ 100⌉ = 7 guesses, and the same halving trick sits inside databases, debuggers and decision trees.</p>
+            </div>
+            <p class="game-lessons"><span>From the course</span><button type="button" class="chip-link" data-lesson="z_yl-vsuaU0">▶ Guess the number</button><button type="button" class="chip-link" data-lesson="4noEvmxZnLI">▶ Playing it in Discord</button></p>
+          </div>
+        </div>
+
+        <!-- 2 · Noughts & crosses -->
+        <div class="game" id="game-ttt" role="tabpanel" aria-labelledby="tab-ttt" tabindex="0" hidden>
+          <div class="game-stage" id="tttStage"></div>
+          <div class="game-side">
+            <p class="game-k">The AI idea · Learning from experience</p>
+            <h4 class="game-title">Noughts &amp; crosses that learns</h4>
+            <div class="game-text">
+              <p>This is MENACE, Donald Michie's 1961 noughts-and-crosses "computer" made of matchboxes, and an early example of reinforcement learning: nobody tells it a strategy, it only gets rewards. It treats rotated and mirrored boards as the same position, so it learns faster. In the course, pupils built a Python version that learned from examples of them playing; this one learns from wins and losses instead. Its memory stays in your browser, so it remembers you next time.</p>
+            </div>
+            <p class="game-lessons"><span>From the course</span><button type="button" class="chip-link" data-lesson="y0Vp_6dNUfM">▶ Noughts and crosses</button><button type="button" class="chip-link" data-lesson="kTNFenDmA4c">▶ Connect 4 with minimax</button></p>
+          </div>
+        </div>
+
+        <!-- 3 · Maze chase -->
+        <div class="game" id="game-maze" role="tabpanel" aria-labelledby="tab-maze" tabindex="0" hidden>
+          <div class="game-stage" id="mazeStage"></div>
+          <div class="game-side">
+            <p class="game-k">The AI idea · Pathfinding</p>
+            <h4 class="game-title">Maze chase</h4>
+            <div class="game-text">
+              <p>Pac-Man was one of the games the pupils programmed. Pathfinding is one of the oldest ideas in AI: breadth-first search finds the shortest route through a grid, and A*, used in sat-navs and video games, adds a sense of direction so it searches less. The arcade ghosts used the simpler "straight line" rule: at each junction, take the turn that looks closest to the target. That's why they sometimes take silly routes.</p>
+            </div>
+            <p class="game-lessons"><span>Keys</span><span class="game-keys"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move · <kbd>Space</kbd> to pause · or swipe</span></p>
+          </div>
+        </div>
+
+        <!-- 4 · Robot car -->
+        <div class="game" id="game-robot" role="tabpanel" aria-labelledby="tab-robot" tabindex="0" hidden>
+          <div class="game-stage" id="robotStage"></div>
+          <div class="game-side">
+            <p class="game-k">The AI idea · Sensors &amp; control</p>
+            <h4 class="game-title">mBot robot car</h4>
+            <div class="game-text">
+              <p>The pupils programmed real mBot robot cars in mBlock: first to avoid obstacles with the ultrasonic sensor, then to follow a black line, and finally, as a group project, to do both at once, each group on a different map. It's a feedback loop of sense, decide, act, many times a second. The same loop, with far better sensors, steers warehouse robots and lane-keeping cars.</p>
+            </div>
+            <div class="robot-code" id="robotCode" aria-label="The car's program"></div>
+            <p class="game-lessons"><span>From the course</span><button type="button" class="chip-link" data-lesson="7bzSbSafX18">▶ Obstacle avoidance</button><button type="button" class="chip-link" data-lesson="vGVFan4CXrw">▶ Line follower</button><button type="button" class="chip-link" data-lesson="KLn_S7OH2Ig">▶ Group project</button></p>
+          </div>
+        </div>
+
+        <!-- 5 · Trash sorter -->
+        <div class="game" id="game-sort" role="tabpanel" aria-labelledby="tab-sort" tabindex="0" hidden>
+          <div class="game-stage" id="sortStage"></div>
+          <div class="game-side">
+            <p class="game-k">The AI idea · Learning from examples</p>
+            <h4 class="game-title">Paper, bottle or other?</h4>
+            <div class="game-text">
+              <p>In the course, pupils trained a bottle-or-paper recycling classifier in Teachable Machine, retrained it on data they collected themselves and built rubbish-sorting projects. The lesson that sticks is bias. Press "Biased examples" to train it only on newspapers, clear bottles and banana peels. Its score drops: it has never seen a paper bag, a box or a glossy magazine, so it puts them in the wrong bin. A model is only as fair as its data.</p>
+            </div>
+            <p class="game-lessons"><span>From the course</span><button type="button" class="chip-link" data-lesson="NoL158fTb_o">▶ Cats and dogs</button><button type="button" class="chip-link" data-lesson="zkhbfWVNzqM">▶ Image recognition project</button></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cohorts -->
+      <div class="sub-block" id="cohorts">
+        <div class="subhead">
+          <h3>Three cohorts, <em>three curricula</em></h3>
+          <p>Each programme ran for most of a school year and ended with group projects and presentations.</p>
+        </div>
+        <ol class="cohorts">
+          <li class="cohort" style="--tc: var(--m-text)">
+            <p class="cohort-when">2021–22</p>
+            <h4>AI problem-solving in a playful environment</h4>
+            <p class="cohort-meta">30 places · gifted primary pupils</p>
+            <div class="cohort-text">
+              <p>Curriculum: mBot robot cars; machine-learning projects such as Zombie Escape, Titanic and rock-paper-scissors; Python games; then cats-versus-dogs and face recognition.</p>
+              <p>Three phases over about ten months: train a computer to recognise numbers, images, text and sounds and to steer a coding robot; build image recognition in Python, starting from cats versus dogs; then group projects on real-world uses such as face recognition.</p>
+            </div>
+            <a class="chip-link" href="#lessons">▶ Watch its lessons</a>
+          </li>
+          <li class="cohort" style="--tc: var(--m-video)">
+            <p class="cohort-when">2022–23</p>
+            <h4>Mastering AI skills through gamification</h4>
+            <p class="cohort-meta">30 places · gifted primary pupils</p>
+            <div class="cohort-text">
+              <p>Curriculum: recognising numbers, images, sounds and faces; five recognition systems (image, face, text, voice and age); Python models that tell pets apart.</p>
+              <p>Nine months from August 2022, with group presentations in every phase. At the closing ceremony in 2023, six groups showed what they had built with classification models, computer vision and generative models.</p>
+            </div>
+            <button type="button" class="chip-link" data-lesson="qk1bfNT_AaI">▶ Closing ceremony</button>
+          </li>
+          <li class="cohort" style="--tc: var(--m-audio)">
+            <p class="cohort-when">2023–24</p>
+            <h4>Cultural innovation using creative AI</h4>
+            <p class="cohort-meta">35 places · gifted primary pupils</p>
+            <div class="cohort-text">
+              <p>Curriculum: a bottle-or-paper recycling classifier in Teachable Machine; data visualisation and chatbots; then Chinese folk tales written with GPT-2, illustrated with GauGAN, BigGAN and Artbreeder, and set to music with MuseNet.</p>
+              <p>The finale was planned as interactive e-books in NFT format and a drama for parents and teachers. My part ran until December 2023.</p>
+            </div>
+            <a class="chip-link" href="https://sites.google.com/view/ai-for-kids-2023/home" target="_blank" rel="noopener">Programme website ↗</a>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Lessons -->
+      <div class="sub-block" id="lessons">
+        <div class="subhead">
+          <h3>The lessons, <em>recorded</em></h3>
+          <p>The class YouTube channel, <a href="https://www.youtube.com/@lingnanaiclasses7671" target="_blank" rel="noopener">Lingnan AI Classes</a>, has lessons from 2021–22 plus highlights from 2023. Videos load from YouTube's privacy-enhanced player only when you press play.</p>
+        </div>
+        <div class="lesson-toolbar">
+          <div class="seg" role="radiogroup" aria-label="Filter lessons by topic" id="lessonSeg"></div>
+          <p class="album-count" id="lessonCount" aria-live="polite"></p>
+        </div>
+        <ol class="lesson-grid" id="lessonGrid"></ol>
+        <button type="button" class="btn btn-ghost btn-sm lesson-more" id="lessonMore" aria-expanded="false" hidden>Show all lessons</button>
+        <noscript><p>Enable JavaScript to browse the lessons, or open the <a href="https://www.youtube.com/@lingnanaiclasses7671">YouTube channel</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ Back to research ============ -->
+    <section class="page-section" id="back" aria-labelledby="backTitle">
+      <h2 id="backTitle">Back to research</h2>
+      <p>From toilets and classrooms <em>back to the papers.</em> The research behind these projects, the interactive demos and every paper with BibTeX are on the main page.</p>
+      <ul class="link-list">
+        <li><a href="../#publications">Read the papers</a></li>
+        <li><a href="../#about">About me</a></li>
+      </ul>
+    </section>
+  </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Zusheng (Allen) Tan · Hand-built with HTML, CSS &amp; vanilla JS · No trackers, no cookies</p>
+      <p class="footer-meta">Last updated <span id="updated">December 2026</span> · Lesson videos: <a href="https://www.youtube.com/@lingnanaiclasses7671" target="_blank" rel="noopener">Lingnan AI Classes</a> · Press <kbd>?</kbd> for shortcuts · <a href="#top">Back to top ↑</a></p>
+    </footer>
+  </div>
+</div>
+
+  <!-- Lesson video player -->
+  <dialog class="modal modal-wide video-dlg" id="videoDialog" aria-labelledby="videoTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="videoTitle">Lesson</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="video-frame" id="videoFrame"></div>
+      <p class="video-meta"><span id="videoMeta"></span><a id="videoLink" href="https://www.youtube.com/@lingnanaiclasses7671" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
+    </div>
+  </dialog>
+
+  <!-- Command palette -->
+  <dialog class="palette" id="palette" aria-label="Search and commands">
+    <div class="palette-box">
+      <div class="palette-input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="text" id="paletteInput" placeholder="Jump to a project, game, lesson or paper…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox" aria-label="Results"></ul>
+      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></div>
+    </div>
+  </dialog>
+
+  <!-- Shortcuts -->
+  <dialog class="modal" id="keysDialog" aria-labelledby="keysTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="keysTitle">Keyboard shortcuts</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <dl class="keys">
+        <div><dt><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>K</kbd></dt><dd>Search projects, games, lessons, sections and papers</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd></dt><dd>Move in the maze chase (click the maze first)</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>Toggle light / dark</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>This help</dd></div>
+      </dl>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/projects.js" defer></script>
+  <script src="../assets/js/toilet.js" defer></script>
+  <script src="../assets/js/arcade.js" defer></script>
+</body>
+</html>
