@@ -542,7 +542,7 @@ window.SITE = {
 
   news: [
     { date: "2027-02", text: "Delighted to share that two papers (multimodal-based and federated learning-based) have been accepted to MiTA 2027. Looking forward to presenting them!" },
-    { date: "2026-12", text: "Two papers on multimodal and sensor-based healthcare NLP systems have been accepted to BIBM 2026. See you in the conference!" 🥳🥳🥳" },
+    { date: "2026-12", text: "Two papers on multimodal and sensor-based healthcare NLP systems have been accepted to BIBM 2026. See you in the conference! 🥳🥳🥳" },
     { date: "2026-10", text: "Joined Hong Kong Goodfield Artificial Intelligence Limited as Chief AI Engineer, leading an AI research team on multimodal sensing for elderly care." },
     { date: "2026-06", text: "LENS (localize-then-summarize) published in Information Processing & Management.", pub: "lens" },
     { date: "2026-06", text: "Two papers on constrained evolutionary optimization in the proceedings of IEEE CEC 2026.", pub: "cec26fuzzy" },
