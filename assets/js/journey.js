@@ -37,7 +37,7 @@
   function label(x, y, lines, opts) {
     opts = opts || {};
     lines = Array.isArray(lines) ? lines : [lines];
-    var t = S("text", { x: x, y: y - (lines.length - 1) * 7, "text-anchor": opts.anchor || "middle", "dominant-baseline": "middle", fill: opts.fill || "var(--ink)", "font-size": opts.size || 12, "font-weight": opts.weight || 600, "font-family": opts.mono ? "JetBrains Mono, monospace" : (opts.serif ? "Fraunces, Georgia, serif" : "Inter, system-ui, sans-serif"), "letter-spacing": opts.mono ? ".04em" : null });
+    var t = S("text", { x: x, y: y - (lines.length - 1) * 7, "text-anchor": opts.anchor || "middle", "dominant-baseline": "middle", fill: opts.fill || "var(--ink)", "font-size": opts.size || 12, "font-weight": opts.weight || 600, "font-family": opts.mono ? "JetBrains Mono, monospace" : "Inter, system-ui, sans-serif", "letter-spacing": opts.mono ? ".04em" : null });
     lines.forEach(function (ln, i) { t.appendChild(S("tspan", { x: x, dy: i === 0 ? 0 : 14 }, ln)); });
     return t;
   }
@@ -126,7 +126,7 @@
       pref.forEach(function (m, k) { g.appendChild(S("rect", { x: 307, y: 96 + k * 22.5, width: 14, height: 14, rx: 3, fill: "var(--m-" + m + ")" })); });
       g.appendChild(tag(286, 298, "8 QUERIES"));
       g.appendChild(box(356, 132, 106, 104, { rx: 12, stroke: "var(--ink-2)" }));
-      g.appendChild(label(409, 176, "LLM", { size: 19, serif: true }));
+      g.appendChild(label(409, 176, "LLM", { size: 19 }));
       g.appendChild(label(409, 200, "+ LoRA", { size: 10, mono: true, fill: "var(--muted)" }));
       g.appendChild(outEdge(462, 168, "summary"));
       g.appendChild(outEdge(462, 200, "ga"));
@@ -186,7 +186,7 @@
     outNodes[n.id] = g; svgRoot.appendChild(g);
   });
   svgRoot.appendChild(S("rect", { x: 170, y: 24, width: 308, height: 304, rx: 16, fill: "var(--surface-2)", stroke: "var(--line-2)" }));
-  var cardTitle = label(186, 46, "", { anchor: "start", size: 16, serif: true });
+  var cardTitle = label(186, 46, "", { anchor: "start", size: 16 });
   var cardVenue = label(462, 46, "", { anchor: "end", size: 10, mono: true, fill: "var(--accent)" });
   svgRoot.appendChild(cardTitle); svgRoot.appendChild(cardVenue);
   var motifLayer = S("g");
@@ -213,18 +213,6 @@
     if (n === null) return;
     e.preventDefault(); show(n, true); tabs[n].focus();
   });
-
-  function openFigure(p) {
-    var d = document.getElementById("figDialog");
-    if (!d || !p.figure) return;
-    var img = document.getElementById("figImg");
-    img.src = p.figure.src; img.width = p.figure.w; img.height = p.figure.h;
-    img.alt = "Architecture figure: " + p.figure.caption;
-    document.getElementById("figTitle").textContent = p.title.split(":")[0];
-    document.getElementById("figCap").textContent = p.figure.caption;
-    ZT.openDialog(d);
-  }
-  ZT.openFigure = openFigure;
 
   function show(i, user) {
     cur = i;
@@ -256,8 +244,8 @@
     var act = el("div", { class: "jd-actions" });
     if (p.url) act.appendChild(el("a", { class: "btn btn-sm btn-primary", href: p.url, target: "_blank", rel: "noopener", text: "Read the paper" }));
     if (p.code) act.appendChild(el("a", { class: "btn btn-sm", href: p.code, target: "_blank", rel: "noopener", text: "Code" }));
-    if (p.figure) act.appendChild(el("button", { type: "button", class: "btn btn-sm", text: "View the real figure", onclick: function () { openFigure(p); } }));
-    act.appendChild(el("button", { type: "button", class: "chip-link", "data-goto-pub": s.paper, text: "In publications" }));
+    if (p.figure) act.appendChild(el("button", { type: "button", class: "btn btn-sm", text: "View the real figure", onclick: function () { ZT.openFigure(p); } }));
+    act.appendChild(el("a", { class: "chip-link", href: ZT.pubHref(s.paper), text: "In publications" }));
     detailEl.appendChild(act);
 
     var count = document.getElementById("journeyCount");

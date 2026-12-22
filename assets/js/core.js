@@ -114,12 +114,12 @@
   root.setAttribute("data-detail", detail);
 
   /* ---------- navigation, built from SITE.nav ----------
-     The sidebar lists the pages (Home · Projects) and, under "On this page",
+     The sidebar lists the pages (About me · Projects · Publications & Lab) and, under "On this page",
      the sections of the page you're on. On phones the ☰ menu shows the whole
      tree. */
   var NAV = SITE.nav || [];
   var header = $("#siteHeader");
-  /* pages outside the site root (projects/) set data-home="../" so links lead back to the main page */
+  /* pages outside the site root (projects/, publications/) set data-home="../" so links lead back to the main page */
   var home = document.body.getAttribute("data-home") || "";
   var pageKey = document.body.getAttribute("data-page") || "home";
   var thisPage = NAV.filter(function (p) { return p.page === pageKey; })[0];
@@ -178,6 +178,9 @@
       svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, [svg("path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" })]), "CV (PDF)"
     ]));
   }
+
+  var profiles = $(".sidebar-links");
+  if (mobileNav && profiles) mobileNav.appendChild(profiles.cloneNode(true));
 
   function setMobileNav(open) {
     if (!navToggle || !mobileNav) return;
@@ -255,6 +258,18 @@
     });
   });
 
+  /* ---------- figure lightbox (journey, publications) ---------- */
+  function openFigure(p) {
+    var d = document.getElementById("figDialog");
+    if (!d || !p.figure) return;
+    var img = document.getElementById("figImg");
+    img.src = home + p.figure.src; img.width = p.figure.w; img.height = p.figure.h;
+    img.alt = "Architecture figure: " + p.figure.caption;
+    document.getElementById("figTitle").textContent = p.title.split(":")[0];
+    document.getElementById("figCap").textContent = p.figure.caption;
+    openDialog(d);
+  }
+
   /* ---------- delegated actions ---------- */
   document.addEventListener("click", function (e) {
     var c = e.target.closest("[data-copy]");
@@ -263,8 +278,6 @@
     if (p) { window.print(); return; }
     var g = e.target.closest("[data-goto-pub]");
     if (g && ZT.gotoPub) { e.preventDefault(); ZT.gotoPub(g.getAttribute("data-goto-pub")); return; }
-    var f = e.target.closest("[data-filter-theme]");
-    if (f && ZT.filterTheme) { ZT.filterTheme(f.getAttribute("data-filter-theme")); }
   });
 
   /* ---------- local time in Hong Kong ---------- */
@@ -306,27 +319,24 @@
   function buildItems() {
     var L = SITE.profile.links || {};
     function toPage(key, path) { return pageKey === key ? go("#top") : function () { location.href = home + path || "./"; }; }
-    var S = pageKey === "home" ? "Sections" : "Home page";
     items = [
-      { g: "Pages", icon: "⌂", label: "About me", sub: "Research, papers & CV", run: toPage("home", "") },
+      { g: "Pages", icon: "⌂", label: "About me", sub: "Bio, news, research & experience", run: toPage("home", "") },
       { g: "Pages", icon: "◎", label: "Projects", sub: "Smart Toilet & AI for Kids", run: toPage("projects", "projects/") },
-      { g: S, icon: "§", label: "About", sub: "Bio", run: go("#about") },
-      { g: S, icon: "§", label: "Contact", sub: SITE.profile.email, run: go("#contact") },
-      { g: S, icon: "§", label: "What I'm doing now", sub: "Quick facts", run: go("#now") },
-      { g: S, icon: "§", label: "News", sub: "Recent updates", run: go("#news") },
-      { g: S, icon: "§", label: "Research", sub: "Four threads", run: go("#research") },
-      { g: S, icon: "§", label: "The summarization journey", sub: "CMT-Sum → LENS", run: go("#journey") },
-      { g: S, icon: "§", label: "Publications", sub: "Filter, search, BibTeX", run: go("#publications") },
-      { g: S, icon: "§", label: "Experience", sub: "Work history", run: go("#experience") },
-      { g: S, icon: "§", label: "Education", sub: "PhD & Master", run: go("#education") },
-      { g: S, icon: "§", label: "Teaching", sub: "Lecturer & TA", run: go("#teaching") },
-      { g: S, icon: "§", label: "Awards & service", sub: "Prizes, reviewing", run: go("#awards") },
-      { g: S, icon: "§", label: "Open source", sub: "Code on GitHub", run: go("#open-source") },
-      { g: S, icon: "§", label: "Lab", sub: "BridgeNet, Evolution Lab, federated round", run: go("#lab") },
+      { g: "Pages", icon: "¶", label: "Publications & Lab", sub: "Papers, BibTeX & simulations", run: toPage("publications", "publications/") },
+      { g: "About me", icon: "§", label: "About", sub: "Bio", run: at("home", "about") },
+      { g: "About me", icon: "§", label: "News", sub: "Recent updates", run: at("home", "news") },
+      { g: "About me", icon: "§", label: "Research", sub: "Four threads", run: at("home", "research") },
+      { g: "About me", icon: "§", label: "The summarization journey", sub: "CMT-Sum → LENS", run: at("home", "journey") },
+      { g: "About me", icon: "§", label: "Awards & service", sub: "Prizes, teaching, reviewing", run: at("home", "awards") },
+      { g: "About me", icon: "§", label: "Experience", sub: "Work history", run: at("home", "experience") },
+      { g: "Publications & Lab", icon: "§", label: "BridgeNet, live", sub: "Interactive multimodal demo", run: at("publications", "fusion") },
+      { g: "Publications & Lab", icon: "§", label: "Evolution Lab", sub: "Interactive DE demo", run: at("publications", "evolab") },
+      { g: "Publications & Lab", icon: "§", label: "Federated round simulator", sub: "Interactive FL demo", run: at("publications", "fedsim") },
+      { g: "Publications & Lab", icon: "§", label: "Publications", sub: "Filter, search, BibTeX", run: at("publications", "publications") },
       { g: "Actions", icon: "◐", label: "Toggle light / dark theme", sub: "T", run: function () { toggleTheme(); } },
       { g: "Actions", icon: "@", label: "Copy email address", sub: SITE.profile.email, run: function () { copy(SITE.profile.email, "Email address"); } },
       L.cv ? { g: "Actions", icon: "↓", label: "Download CV (PDF)", sub: "PDF", run: open(home + L.cv) } : null,
-      { g: "Actions", icon: "{}", label: "Download all BibTeX", sub: ".bib", run: function () { if (ZT.downloadBib) ZT.downloadBib(true); else location.href = home + "#publications"; } },
+      { g: "Actions", icon: "{}", label: "Download all BibTeX", sub: ".bib", run: function () { if (ZT.downloadBib) ZT.downloadBib(true); else location.href = home + "publications/#publications"; } },
       $("[data-print]") ? { g: "Actions", icon: "⎙", label: "Print this page as a CV", sub: "", run: function () { setTimeout(function () { window.print(); }, 150); } } : null,
       { g: "Links", icon: "↗", label: "Google Scholar", sub: "scholar.google.com", run: open(L.scholar) },
       { g: "Links", icon: "↗", label: "GitHub", sub: "github.com/allent4n", run: open(L.github) },
@@ -337,7 +347,7 @@
       items.push({
         g: "Papers", icon: "¶", label: (p.alias ? p.alias + " · " : "") + p.title, sub: p.venueShort + " " + p.year,
         extra: p.authors.join(" ") + " " + p.venue + " " + (p.tldr || ""),
-        run: function () { if (ZT.gotoPub) ZT.gotoPub(p.id); else location.href = home + "#pub-" + p.id; }
+        run: function () { if (ZT.gotoPub) ZT.gotoPub(p.id); else location.href = ZT.pubHref(p.id); }
       });
     });
   }
@@ -345,8 +355,12 @@
     return function () {
       var t = $(sel);
       if (t) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
-      else location.href = home + sel;
     };
+  }
+  /* a section on any page: scroll there, or open its page first */
+  function at(key, id) {
+    var page = NAV.filter(function (p) { return p.page === key; })[0];
+    return key === pageKey ? go("#" + id) : function () { location.href = home + page.href + "#" + id; };
   }
   function open(url) { return function () { if (url) window.open(url, "_blank", "noopener"); }; }
   function score(q, it) {
@@ -452,7 +466,9 @@
     $: $, $$: $$, el: el, svg: svg, store: store, reduced: reduced, cssVar: cssVar, emit: emit, onIdle: onIdle,
     toast: toast, copy: copy, openDialog: openDialog, closeDialog: closeDialog,
     theme: effectiveTheme, detail: function () { return detail; },
-    gotoPub: null, filterTheme: null, downloadBib: null,
+    home: home, openFigure: openFigure,
+    pubHref: function (id) { return home + "publications/#pub-" + id; },
+    gotoPub: null, downloadBib: null,
     paletteExtra: [] /* other page scripts add their own ⌘K entries here */
   };
 })();

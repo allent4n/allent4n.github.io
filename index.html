@@ -28,6 +28,8 @@
   <link rel="stylesheet" href="assets/css/main.css">
 
   <script>
+    /* Publications and Lab have their own page now; old links to them (/#pub-lens, /#lab…) still work. */
+    if (/^#(publications|lab|fusion|evolab|fedsim|pub-.+)$/.test(location.hash)) location.replace("publications/" + location.hash);
     /* Apply the saved theme before first paint (no flash). */
     (function () {
       try {
@@ -126,7 +128,7 @@
         </nav>
       </div>
       <nav class="sidebar-sub-links" aria-label="More">
-        <a href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">CV</a><span class="divider" aria-hidden="true"></span><a href="#publications">Papers</a><span class="divider" aria-hidden="true"></span><a href="https://github.com/allent4n" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">CV</a><span class="divider" aria-hidden="true"></span><a href="publications/#publications">Papers</a><span class="divider" aria-hidden="true"></span><a href="https://github.com/allent4n" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </aside>
@@ -149,39 +151,12 @@
           <source srcset="assets/img/portrait.webp" type="image/webp">
           <img src="assets/img/portrait.jpg" width="640" height="800" alt="Zusheng (Allen) Tan, wearing glasses and red and gold doctoral robes, seated in an auditorium at the Lingnan University graduation ceremony" decoding="async">
         </picture>
-        <figcaption>PhD graduation day at Lingnan University. <a href="#pub-thesis" data-goto-pub="thesis">Read the thesis →</a></figcaption>
+        <figcaption>PhD graduation day at Lingnan University. <a href="publications/#pub-thesis">Read the thesis →</a></figcaption>
       </figure>
       <p>Ciao~ My name is <strong>TAN Zusheng, Allen</strong>. I obtained an M.Sc. degree in Information Systems from the Department of Computer Science at Hong Kong Baptist University in 2019, and subsequently received my Ph.D. from <a href="https://www.ln.edu.hk/sds" target="_blank" rel="noopener"><strong><em>School of Data Science at Lingnan University, Hong Kong</em></strong></a> in 2025.</p>
       <p>I have been working in the research field including Information Systems (IS) and Federated Learning (FL) before. Currently, I am working with <a href="https://billy322.github.io/" target="_blank" rel="noopener"><strong><em>Prof. Billy Chiu</em></strong></a> on projects involving NLP, with a particular focus on <em>Multimodal Summarization with Multimodal Output (MSMO)</em>. I am dedicated to advancing this field through my research, aiming to develop more sophisticated and efficient summarization techniques.</p>
-      <p>Throughout my academic journey, I have been driven by a desire to understand and develop technologies that enhance our interaction with language and improve NLP capabilities. My experiences have equipped me with a strong foundation in NLP and a keen interest in contributing to its dynamic and rapidly evolving landscape.</p>
-    </section>
-
-    <!-- ============ Contact ============ -->
-    <section class="page-section" id="contact" aria-labelledby="contactTitle">
-      <h2 id="contactTitle">Contact</h2>
-      <p>Let's talk about multimodal anything. Email is the best way to reach me: <a href="mailto:allentan@ln.hk"><strong>allentan@ln.hk</strong></a> <button type="button" class="linklike copy-btn" data-copy="allentan@ln.hk" data-copy-label="Email address">(copy)</button>. I'm happy to chat about multimodal summarization, LLMs for scientific communication, sensor and time-series AI, and constrained optimization.</p>
-      <ul class="link-list">
-        <li><a href="https://scholar.google.com/citations?user=stTO7pwAAAAJ&amp;hl=en" target="_blank" rel="me noopener">Google Scholar</a></li>
-        <li><a href="https://github.com/allent4n" target="_blank" rel="me noopener">GitHub</a></li>
-        <li><a href="https://orcid.org/0009-0003-0720-8576" target="_blank" rel="me noopener">ORCID</a></li>
-        <li><a href="https://www.ln.edu.hk/sds" target="_blank" rel="noopener">Lingnan School of Data Science</a></li>
-        <li><a href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
-      </ul>
-      <p class="local-time">It's <strong id="hkTime2">—</strong> in Hong Kong right now.</p>
-    </section>
-
-    <!-- ============ Now ============ -->
-    <section class="page-section" id="now" aria-labelledby="nowTitle">
-      <h2 id="nowTitle">What I'm doing now</h2>
-      <p class="updated-line">Updated <span data-updated>December 2026</span></p>
-      <ul class="kv-list">
-        <li><strong>Now</strong>: Chief AI Engineer, Hong Kong Goodfield Artificial Intelligence Limited</li>
-        <li><strong>PhD</strong>: Data Science, Lingnan University · 2025</li>
-        <li><strong>Master</strong>: Computer Science (IT Management), Hong Kong Baptist University · 2019</li>
-        <li><strong>Focus</strong>: Multimodal LLMs, summarization, multimodal sensing, optimization, federated learning</li>
-        <li><strong>Papers</strong>: <span data-stat="papers">17</span> peer-reviewed papers, <span data-stat="journals">10</span> journal articles, <span data-stat="lead">8</span> as first or co-first author</li>
-        <li><strong>Based in</strong>: Hong Kong · <span id="hkTime">HKT</span></li>
-      </ul>
+      <p>Throughout my academic journey, I have been driven by a desire to understand and develop technologies that enhance our interaction with language and improve NLP capabilities. My experiences have equipped me with a strong foundation in NLP and a keen interest in contributing to its dynamic and rapidly evolving landscape. Recently, I have been further applying NLP with multimodal sensor data to healthcare for the elderly, leading an AI research team in this area.</p>
+      <p>My research interests include multimodal summarization, LLMs for scientific communication, multimodal sensing and time-series AI, constrained and expensive optimization, and privacy-preserving federated learning.</p>
     </section>
 
     <!-- ============ News ============ -->
@@ -198,19 +173,19 @@
 
       <h3 class="theme-h" style="--tc: var(--t1)"><span class="theme-dot" aria-hidden="true"></span>Multimodal summarization &amp; LLMs <span class="theme-count" data-theme-count="mms"></span></h3>
       <p>This is the thread of my PhD. CMT-Sum defined summarization with multimodal output. Hier-SciSum fused four modalities hierarchically. Uni-SciSum bridged frozen encoders to an LLM through BridgeNet, and LENS localizes the talk segment for each paper section before summarizing. Related work covers graph-based summarization (MFG-SciSum) and scientific poster generation (Sci-PosterLayout).</p>
-      <p class="theme-links"><a href="#journey">Step through the journey →</a> <button type="button" class="linklike" data-filter-theme="mms">Show papers</button></p>
+      <p class="theme-links"><a href="#journey">Step through the journey →</a> <a href="publications/?theme=mms#publications">Show papers</a></p>
 
       <h3 class="theme-h" style="--tc: var(--t2)"><span class="theme-dot" aria-hidden="true"></span>Evolutionary computation <span class="theme-count" data-theme-count="ec"></span></h3>
       <p>Highlights: an ε-constrained multiobjective DE with adaptive gradient-based repair (ASOC), AGM-DE for heat-pipe-constrained satellite IoT layouts (IoT-J), surrogate-assisted EAs for finding multiple optima (TETCI) and for equality plus inequality constraints (TEVC), and fuzzy-penalty and dual-population variants (CEC 2026).</p>
-      <p class="theme-links"><a href="#evolab">Try the Evolution Lab →</a> <button type="button" class="linklike" data-filter-theme="ec">Show papers</button></p>
+      <p class="theme-links"><a href="publications/#evolab">Try the Evolution Lab →</a> <a href="publications/?theme=ec#publications">Show papers</a></p>
 
       <h3 class="theme-h" style="--tc: var(--t3)"><span class="theme-dot" aria-hidden="true"></span>Federated learning &amp; IoT <span class="theme-count" data-theme-count="fl"></span></h3>
       <p>FedLSTMA (JNCA) trains federated LSTM autoencoders for proactive maintenance of IoT-equipped public toilets across organisations, with FHE-protected updates and knowledge transfer to newly built facilities. LiteFL (ICEET 2025) splits models so wearables run only lightweight modules.</p>
-      <p class="theme-links"><a href="#fedsim">Run a federated round →</a> <button type="button" class="linklike" data-filter-theme="fl">Show papers</button></p>
+      <p class="theme-links"><a href="publications/#fedsim">Run a federated round →</a> <a href="publications/?theme=fl#publications">Show papers</a></p>
 
       <h3 class="theme-h" style="--tc: var(--t4)"><span class="theme-dot" aria-hidden="true"></span>Graphs &amp; applied data science <span class="theme-count" data-theme-count="ds"></span></h3>
       <p>A heterogeneous graph attention network over a heterogeneous information graph predicts user trustworthiness on Airbnb from social cues such as host–guest homophily (PACIS 2024). Quantile VAR and quantile-on-quantile regression show how climate-risk shocks amplify spillovers between energy markets and green bonds (Sustainability 2026).</p>
-      <p class="theme-links"><button type="button" class="linklike" data-filter-theme="ds">Show papers</button></p>
+      <p class="theme-links"><a href="publications/?theme=ds#publications">Show papers</a></p>
     </section>
 
     <!-- ============ Journey ============ -->
@@ -231,79 +206,36 @@
         </div>
       </div>
 
-
-      <h3>Side quests</h3>
-      <ul class="entry-list">
-        <li>
-          <p class="entry-what"><strong>MFG-SciSum</strong> · <em>Information Sciences</em></p>
-          <p class="entry-note">Text spans, video segments and audio snippets from papers and their talks become typed nodes in one multimodal faceted graph, refined and condensed into a summary. <button type="button" class="linklike" data-goto-pub="mfg">View paper</button></p>
-        </li>
-        <li>
-          <p class="entry-what"><strong>Sci-PosterLayout</strong> · <em>Pattern Recognition</em></p>
-          <p class="entry-note">1,226 real scientific posters and a template-free seq2seq model with a Design Pattern Schema that learns how researchers lay out posters. <button type="button" class="linklike" data-goto-pub="poster">View paper</button></p>
-        </li>
-      </ul>
     </section>
 
-    <!-- ============ Publications ============ -->
-    <section class="page-section" id="publications" aria-labelledby="pubsTitle">
-      <h2 id="pubsTitle">Publications</h2>
-      <p class="no-print">Papers, with filters. <em>And BibTeX that just works.</em></p>
-      <p class="section-intro"><span class="legend-inline"><b>†</b> equal contribution</span><span class="legend-inline"><b>*</b> corresponding author</span><span class="legend-inline" id="citeSource">Citation counts via OpenAlex</span></p>
-
-      <div class="pub-toolbar" role="search">
-        <label class="search-field">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="sr-only">Search publications</span>
-          <input type="search" id="pubSearch" placeholder="Search titles, co-authors, venues… ( / )" autocomplete="off" spellcheck="false">
-        </label>
-        <div class="seg" role="radiogroup" aria-label="Publication type" id="pubType">
-          <button type="button" role="radio" aria-checked="true" data-type="all">All</button>
-          <button type="button" role="radio" aria-checked="false" data-type="journal">Journals</button>
-          <button type="button" role="radio" aria-checked="false" data-type="conference">Conferences</button>
-          <button type="button" role="radio" aria-checked="false" data-type="thesis">Thesis</button>
-        </div>
-        <div class="toolbar-right">
-          <label class="switch small"><input type="checkbox" id="pubLead"><span class="track" aria-hidden="true"></span><span>Lead author</span></label>
-          <label class="field inline"><span class="sr-only">Sort</span>
-            <select id="pubSort"><option value="year">Newest first</option><option value="cites">Most cited</option></select>
-          </label>
-          <div class="seg" role="radiogroup" aria-label="View" id="pubView">
-            <button type="button" role="radio" aria-checked="true" data-view="list">List</button>
-            <button type="button" role="radio" aria-checked="false" data-view="graph">Co-authors</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-filters">
-        <div class="theme-filters" role="group" aria-label="Filter by research theme (also the chart legend)" id="themeFilters"></div>
-        <div class="active-filters" id="activeFilters"></div>
-      </div>
-
-      <div class="pub-chart card">
-        <div class="pc-chart">
-          <p class="spark-title">Publications per year, by theme <span>(click a column to filter)</span></p>
-          <svg id="yearChart" viewBox="0 0 420 150" role="group" aria-label="Stacked column chart of publications per year by research theme. Each column is a button that filters the list by year."></svg>
-          <div class="spark-tip" id="yearTip" hidden></div>
-          <table class="sr-only" id="yearTable"></table>
-        </div>
-        <div class="pc-side">
-          <dl class="pc-mix" id="pubMix"></dl>
-          <button type="button" class="btn btn-sm" id="downloadBib">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>
-            Download .bib
-          </button>
-        </div>
-      </div>
-
-      <p class="pub-count" id="pubCount" aria-live="polite"></p>
-      <div id="pubList" class="pub-list"></div>
-      <div id="pubGraph" class="pub-graph card" hidden>
-        <svg id="graphSvg" viewBox="0 0 900 560" role="img" aria-label="Co-author network. Node size is the number of joint papers."></svg>
-        <div class="spark-tip" id="graphTip" hidden></div>
-        <p class="stage-hint">Node size = joint papers · colour = main shared theme · click a co-author to filter the list</p>
-      </div>
-      <noscript><p>Enable JavaScript for the interactive list, or see <a href="https://scholar.google.com/citations?user=stTO7pwAAAAJ&amp;hl=en">Google Scholar</a>.</p></noscript>
+    <!-- ============ Awards & service ============ -->
+    <section class="page-section" id="awards" aria-labelledby="awardsTitle">
+      <h2 id="awardsTitle">Awards &amp; service</h2>
+      <h3>Awards</h3>
+      <ul class="entry-list">
+        <li><p class="entry-what"><strong>First Prize in Data Visualization</strong>, University of Perugia, Italy</p><p class="entry-when">2019</p></li>
+        <li><p class="entry-what"><strong>Merit Scholarship</strong>, Hong Kong Baptist University</p><p class="entry-when">2019</p></li>
+      </ul>
+      <h3>Teaching</h3>
+      <ul class="entry-list">
+        <li>
+          <p class="entry-what"><strong>Lecturer</strong> (full-time), Generative AI</p>
+          <p class="entry-when">Sep – Nov 2024</p>
+          <p class="entry-note">Four sections covering core AI principles, LLM fundamentals, prompt engineering and responsible AI use. Course evaluation (CTLE) 5.33, above the department (4.95) and university (5.28) averages.</p>
+        </li>
+        <li>
+          <p class="entry-what"><strong>Teaching Assistant</strong></p>
+          <p class="entry-when">Sep 2021 – Jun 2024</p>
+          <p class="entry-note">Labs, office hours, grading and project mentoring for Business Basics, Information Systems Management and AI.</p>
+        </li>
+      </ul>
+      <h3>Journal reviewer</h3>
+      <ul class="plain">
+        <li>Expert Systems with Applications</li>
+        <li>Journal of Network and Computer Applications</li>
+        <li>Ain Shams Engineering Journal</li>
+        <li>Computers &amp; Operations Research</li>
+      </ul>
     </section>
 
     <!-- ============ Experience ============ -->
@@ -331,213 +263,12 @@
           <p class="entry-note">Smart Toilet, an IoT-based predictive-maintenance solution funded by the HKSAR Government. <a class="cv-more" href="projects/#smart-toilet">Project page →</a></p>
         </li>
       </ul>
-    </section>
-
-    <!-- ============ Education ============ -->
-    <section class="page-section" id="education" aria-labelledby="eduTitle">
-      <h2 id="eduTitle">Education</h2>
-      <ul class="entry-list">
-        <li>
-          <p class="entry-what"><strong>PhD in Data Science</strong>, Lingnan University, Hong Kong</p>
-          <p class="entry-when">2021 – 2025</p>
-          <p class="entry-note">Thesis: <a href="https://commons.ln.edu.hk/otd/262" target="_blank" rel="noopener"><em>Scientific multimodal summarization: Integrating knowledge across textual, visual and auditory content</em></a>. Supervised by Prof. Billy Chiu (chief) and Prof. Man-Leung Wong.</p>
-        </li>
-        <li>
-          <p class="entry-what"><strong>Master in Computer Science</strong> (Information Technology Management), Hong Kong Baptist University</p>
-          <p class="entry-when">2018 – 2019</p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ============ Teaching ============ -->
-    <section class="page-section" id="teaching" aria-labelledby="teachTitle">
-      <h2 id="teachTitle">Teaching</h2>
-      <ul class="entry-list">
-        <li>
-          <p class="entry-what"><strong>Lecturer</strong> (full-time), Generative AI</p>
-          <p class="entry-when">Sep – Nov 2024</p>
-          <p class="entry-note">Four sections covering core AI principles, LLM fundamentals, prompt engineering and responsible AI use. Course evaluation (CTLE) 5.33, above the department (4.95) and university (5.28) averages.</p>
-        </li>
-        <li>
-          <p class="entry-what"><strong>Teaching Assistant</strong></p>
-          <p class="entry-when">Sep 2021 – Jun 2024</p>
-          <p class="entry-note">Labs, office hours, grading and project mentoring for Business Basics, Information Systems Management and AI.</p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ============ Awards & service ============ -->
-    <section class="page-section" id="awards" aria-labelledby="awardsTitle">
-      <h2 id="awardsTitle">Awards &amp; service</h2>
-      <h3>Awards</h3>
-      <ul class="entry-list">
-        <li><p class="entry-what"><strong>First Prize in Data Visualization</strong>, University of Perugia, Italy</p><p class="entry-when">2019</p></li>
-        <li><p class="entry-what"><strong>Merit Scholarship</strong>, Hong Kong Baptist University</p><p class="entry-when">2019</p></li>
-      </ul>
-      <h3>Journal reviewer</h3>
-      <ul class="plain">
-        <li>Expert Systems with Applications</li>
-        <li>Journal of Network and Computer Applications</li>
-        <li>Ain Shams Engineering Journal</li>
-        <li>Computers &amp; Operations Research</li>
-      </ul>
-      <h3>Research interests</h3>
-      <p>Multimodal summarization · LLMs for scientific communication · multimodal sensing &amp; time-series AI · constrained and expensive optimization · privacy-preserving federated learning</p>
-    </section>
-
-    <!-- ============ Open source ============ -->
-    <section class="page-section" id="open-source" aria-labelledby="codeTitle">
-      <h2 id="codeTitle">Open source</h2>
-      <ul class="entry-list repo-list">
-        <li><p class="entry-what"><a href="https://github.com/allent4n/Uni-SciSum" target="_blank" rel="noopener"><strong>Uni-SciSum</strong></a></p><p class="entry-note">Visual–auditory–textual fusion for paper summarization · COLING 2025</p></li>
-        <li><p class="entry-what"><a href="https://github.com/allent4n/LENS" target="_blank" rel="noopener"><strong>LENS</strong></a></p><p class="entry-note">Localize-then-summarize with facet-aware cross-modal memory · IP&amp;M</p></li>
-        <li><p class="entry-what"><a href="https://github.com/allent4n/FedLSTMA" target="_blank" rel="noopener"><strong>FedLSTMA</strong></a></p><p class="entry-note">Federated learning with fully homomorphic encryption · JNCA</p></li>
-      </ul>
       <div class="cv-actions">
         <a class="btn btn-primary btn-sm" href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>
           Download CV (PDF)
         </a>
-        <button type="button" class="btn btn-sm" data-print>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>
-          Print this page as a CV
-        </button>
       </div>
-    </section>
-
-    <!-- ============ Lab ============ -->
-    <section class="page-section" id="lab" aria-labelledby="labTitle">
-      <h2 id="labTitle">Lab</h2>
-      <p>Don't just read about it. <em>Play with it.</em> Small, honest simulations of ideas from my papers. They run entirely in your browser.</p>
-
-      <figure class="lab card hero-viz" id="fusion" aria-labelledby="fusionCaption">
-        <div class="viz-head">
-          <span class="viz-title"><span class="live-dot" aria-hidden="true"></span>BridgeNet, live</span>
-          <div class="modality-toggles" role="group" aria-label="Input modalities">
-            <button type="button" class="mod-chip" data-mod="text" aria-pressed="true"><i aria-hidden="true"></i>Text</button>
-            <button type="button" class="mod-chip" data-mod="image" aria-pressed="true"><i aria-hidden="true"></i>Figures</button>
-            <button type="button" class="mod-chip" data-mod="video" aria-pressed="true"><i aria-hidden="true"></i>Video</button>
-            <button type="button" class="mod-chip" data-mod="audio" aria-pressed="true"><i aria-hidden="true"></i>Audio</button>
-          </div>
-        </div>
-        <div class="fusion-stage">
-          <canvas id="fusionCanvas" role="img" aria-label="Animated diagram: tokens from text, figures, video and audio flow into eight learnable query slots, which pass a fixed-length embedding to a language model."></canvas>
-        </div>
-        <div class="fusion-output">
-          <div class="q-embed" aria-hidden="true" id="qEmbed"></div>
-          <div class="fusion-text">
-            <p class="out-label">Generated summary <span class="toy">(toy)</span></p>
-            <p class="out-summary" id="fusionSummary" aria-live="polite">Zusheng Tan builds LLMs that read the paper, study its figures, watch the talk and listen to the narration, and then answer with a summary plus the figure that says it best.</p>
-          </div>
-          <div class="ga-thumb" id="gaThumb" aria-hidden="true">
-            <svg viewBox="0 0 64 48"><rect x="1" y="1" width="62" height="46" rx="6" fill="var(--surface)" stroke="var(--line-2)"/><rect x="8" y="30" width="7" height="11" rx="1.5" fill="var(--m-text)"/><rect x="19" y="22" width="7" height="19" rx="1.5" fill="var(--m-image)"/><rect x="30" y="14" width="7" height="27" rx="1.5" fill="var(--m-video)"/><rect x="41" y="9" width="7" height="32" rx="1.5" fill="var(--m-audio)"/><path d="M8 12h18" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/></svg>
-            <span>graphical<br>abstract</span>
-          </div>
-        </div>
-        <figcaption id="fusionCaption">A toy version of <a href="#journey">Uni-SciSum's BridgeNet</a>: tokens from each modality are absorbed by eight learnable queries into a fixed-length embedding an LLM can read. Toggle inputs to see the summary change.</figcaption>
-      </figure>
-
-
-      <!-- Evolution Lab -->
-      <article class="lab card" id="evolab" aria-labelledby="evoTitle">
-        <header class="lab-head">
-          <div>
-            <p class="lab-kicker" style="--tc: var(--t2)"><span class="theme-dot" aria-hidden="true"></span>Evolutionary computation</p>
-            <h3 id="evoTitle">Evolution Lab</h3>
-          </div>
-          <div class="lab-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="evoPlay" aria-pressed="false"><span class="when-paused">▶ Run</span><span class="when-playing">❚❚ Pause</span></button>
-            <button type="button" class="btn btn-sm" id="evoStep">Step</button>
-            <button type="button" class="btn btn-sm" id="evoReset">Reset</button>
-          </div>
-        </header>
-        <div class="lab-grid">
-          <div class="evo-stage">
-            <canvas id="evoCanvas" role="img" aria-label="Optimization landscape with a population of candidate solutions. Darker regions are lower (better). Hatched circles are infeasible zones."></canvas>
-            <p class="stage-hint" id="evoHint">Click the map to add a forbidden zone · click a zone to remove it</p>
-          </div>
-          <div class="evo-side">
-            <div class="lab-text">
-              <p>This is DE/rand/1/bin with optional crowding (niching), ε-level constraint handling (the tolerance shrinks over generations) and a gradient-based repair that pushes infeasible offspring out along the constraint gradient. These ingredients echo our work on multiple-optima search (<a href="#pub-tetci" data-goto-pub="tetci">TETCI</a>), ε-constrained DE with adaptive gradient repair (<a href="#pub-asoc" data-goto-pub="asoc">ASOC</a>) and AGM-DE (<a href="#pub-iot" data-goto-pub="iot">IoT-J</a>), reduced to two dimensions so you can see them.</p>
-            </div>
-
-            <div class="controls">
-              <label class="field">
-                <span>Landscape</span>
-                <select id="evoFn">
-                  <option value="himmelblau">Himmelblau (4 global optima)</option>
-                  <option value="camel">Six-hump camel (2 global, 4 local)</option>
-                  <option value="rastrigin">Rastrigin (many local optima)</option>
-                </select>
-              </label>
-              <div class="toggles">
-                <label class="switch"><input type="checkbox" id="evoNiche" checked><span class="track" aria-hidden="true"></span><span>Niching (find all optima)</span></label>
-                <label class="switch"><input type="checkbox" id="evoEps" checked><span class="track" aria-hidden="true"></span><span>ε-constraint handling</span></label>
-                <label class="switch"><input type="checkbox" id="evoRepair" checked><span class="track" aria-hidden="true"></span><span>Gradient repair</span></label>
-              </div>
-              <label class="field range"><span>Mutation F <output id="evoFOut">0.5</output></span><input type="range" id="evoF" min="0.1" max="1" step="0.05" value="0.5"></label>
-              <label class="field range"><span>Crossover CR <output id="evoCROut">0.9</output></span><input type="range" id="evoCR" min="0" max="1" step="0.05" value="0.9"></label>
-              <label class="field range"><span>Population <output id="evoNPOut">60</output></span><input type="range" id="evoNP" min="20" max="120" step="10" value="60"></label>
-              <label class="field range"><span>Speed <span><output id="evoSpeedOut">8</output> gen/s</span></span><input type="range" id="evoSpeed" min="1" max="30" step="1" value="8"></label>
-              <div class="mini-actions">
-                <button type="button" class="chip-link" id="evoAddZone">+ Random zone</button>
-                <button type="button" class="chip-link" id="evoClearZones">Clear zones</button>
-              </div>
-            </div>
-
-            <dl class="evo-stats" aria-live="polite" id="evoStats">
-              <div><dt>Generation</dt><dd id="evoGen">0</dd></div>
-              <div><dt>Best f</dt><dd id="evoBest">–</dd></div>
-              <div><dt>Feasible</dt><dd id="evoFeas">–</dd></div>
-              <div><dt id="evoOptLabel">Optima found</dt><dd id="evoOpt">–</dd></div>
-            </dl>
-            <div class="spark-wrap">
-              <p class="spark-title">Best objective by generation <span>(log scale)</span></p>
-              <svg id="evoSpark" class="spark" viewBox="0 0 320 96" role="img" aria-label="Line chart of the best objective value per generation"></svg>
-              <div class="spark-tip" id="evoSparkTip" hidden></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Federated round -->
-      <article class="lab card" id="fedsim" aria-labelledby="fedTitle">
-        <header class="lab-head">
-          <div>
-            <p class="lab-kicker" style="--tc: var(--t3)"><span class="theme-dot" aria-hidden="true"></span>Federated learning &amp; IoT</p>
-            <h3 id="fedTitle">A federated round, slowed down</h3>
-          </div>
-          <div class="lab-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="fedRound">Run one round</button>
-            <button type="button" class="btn btn-sm" id="fedAuto" aria-pressed="false"><span class="when-paused">Auto-run</span><span class="when-playing">Stop</span></button>
-            <button type="button" class="btn btn-sm" id="fedReset">Reset</button>
-          </div>
-        </header>
-        <div class="lab-grid fed-grid">
-          <div class="fed-stage" role="region" aria-label="Federated round diagram" tabindex="0">
-            <svg id="fedSvg" viewBox="0 0 640 380" role="img" aria-label="Five facilities connected to a server. Each round, facilities train locally, upload encrypted updates, and receive an aggregated global model."></svg>
-            <p class="stage-hint" id="fedPhase" aria-live="polite">Ready. Press “Run one round”.</p>
-          </div>
-          <div class="fed-side">
-            <div class="lab-text">
-              <p>Inspired by <a href="#pub-jnca24" data-goto-pub="jnca24">FedLSTMA (JNCA 2024)</a>: smart-toilet sensors at two university blocks, an office and a mall train LSTM autoencoders for anomaly-based maintenance, and fully homomorphic encryption protects the updates so the server aggregates without seeing any weights. The curves are a synthetic illustration of the paper's qualitative finding (knowledge transfer to a cold-start site), not its reported numbers.</p>
-            </div>
-            <div class="controls">
-              <div class="seg" role="radiogroup" aria-label="Training mode">
-                <button type="button" role="radio" aria-checked="true" data-fedmode="fed">Federated</button>
-                <button type="button" role="radio" aria-checked="false" data-fedmode="local">Local only</button>
-              </div>
-              <label class="switch"><input type="checkbox" id="fedFhe" checked><span class="track" aria-hidden="true"></span><span>Encrypt updates (FHE)</span></label>
-            </div>
-            <div class="spark-wrap">
-              <p class="spark-title">Anomaly-detection error by round <span>(lower is better · synthetic)</span></p>
-              <div class="legend" id="fedLegend"></div>
-              <svg id="fedChart" class="spark" viewBox="0 0 320 150" role="img" aria-label="Line chart of error by round for existing facilities and the new facility"></svg>
-              <div class="spark-tip" id="fedTip" hidden></div>
-            </div>
-          </div>
-        </div>
-      </article>
     </section>
   </main>
     <footer class="site-footer">
@@ -557,21 +288,6 @@
       </div>
       <ul class="palette-list" id="paletteList" role="listbox" aria-label="Results"></ul>
       <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></div>
-    </div>
-  </dialog>
-
-  <!-- BibTeX dialog -->
-  <dialog class="modal" id="bibDialog" aria-labelledby="bibTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="bibTitle">BibTeX</h3>
-        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-      </div>
-      <pre class="bib-pre" id="bibPre" tabindex="0"></pre>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="bibCopy">Copy BibTeX</button>
-        <button type="button" class="btn btn-sm" id="bibCiteCopy">Copy formatted citation</button>
-      </div>
     </div>
   </dialog>
 
@@ -595,7 +311,6 @@
       </div>
       <dl class="keys">
         <div><dt><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>K</kbd></dt><dd>Search sections, papers and actions</dd></div>
-        <div><dt><kbd>/</kbd></dt><dd>Search publications</dd></div>
         <div><dt><kbd>T</kbd></dt><dd>Toggle light / dark</dd></div>
         <div><dt><kbd>?</kbd></dt><dd>This help</dd></div>
       </dl>
@@ -606,10 +321,7 @@
 
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/core.js" defer></script>
-  <script src="assets/js/hero.js" defer></script>
+  <script src="assets/js/news.js" defer></script>
   <script src="assets/js/journey.js" defer></script>
-  <script src="assets/js/evolab.js" defer></script>
-  <script src="assets/js/fedsim.js" defer></script>
-  <script src="assets/js/pubs.js" defer></script>
 </body>
 </html>

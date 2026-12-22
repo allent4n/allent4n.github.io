@@ -95,6 +95,25 @@ ICONS = {
         "..KKKKKKKKKKKK..",
         "................",
     ],
+    # Publications & Lab: a paper with a bar chart.
+    "publications": [
+        "................",
+        "..KKKKKKKKK.....",
+        "..KWWWWWWWKK....",
+        "..KWDDDDWWKWK...",
+        "..KWWWWWWWKKKK..",
+        "..KWgggggWWWWK..",
+        "..KWWWWWWWWWWK..",
+        "..KWggggggggWK..",
+        "..KWWWWWWWWWWK..",
+        "..KWWWWWWWPPWK..",
+        "..KWWWWOOWPPWK..",
+        "..KWBBWOOWPPWK..",
+        "..KWBBWOOWPPWK..",
+        "..KWWWWWWWWWWK..",
+        "..KKKKKKKKKKKK..",
+        "................",
+    ],
     # Travels: a globe.
     "travel": [
         "................",

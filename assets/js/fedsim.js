@@ -46,12 +46,12 @@
     return p;
   });
 
-  /* server: a cloud */
-  [[268, 64, 27], [318, 49, 35], [370, 64, 27]].forEach(function (c) {
-    serverG.appendChild(S("circle", { cx: c[0], cy: c[1], r: c[2], fill: "var(--surface)", stroke: "var(--line-2)", "stroke-width": 1.4 }));
+  /* server: a cloud. Every shape is stroked first, then filled on top, so only the outer outline shows */
+  [{ stroke: "var(--line-2)", "stroke-width": 2.8 }, {}].forEach(function (look) {
+    function add(tag, a) { a.fill = "var(--surface)"; for (var k in look) a[k] = look[k]; serverG.appendChild(S(tag, a)); }
+    [[268, 64, 27], [318, 49, 35], [370, 64, 27]].forEach(function (c) { add("circle", { cx: c[0], cy: c[1], r: c[2] }); });
+    add("rect", { x: 222, y: 58, width: 196, height: 50, rx: 25 });
   });
-  serverG.appendChild(S("rect", { x: 222, y: 58, width: 196, height: 50, rx: 25, fill: "var(--surface)", stroke: "var(--line-2)", "stroke-width": 1.4 }));
-  serverG.appendChild(S("rect", { x: 232, y: 52, width: 176, height: 28, fill: "var(--surface)" }));
   var aggRing = S("circle", { cx: 254, cy: 82, r: 13, fill: "none", stroke: "var(--t3)", "stroke-width": 2, opacity: 0 });
   serverG.appendChild(aggRing);
   serverG.appendChild(S("circle", { cx: 254, cy: 82, r: 10, fill: "var(--surface-2)", stroke: "var(--ink-2)", "stroke-width": 1.4 }));

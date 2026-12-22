@@ -96,7 +96,7 @@
     c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
   }
   function mono(px, weight) { return (weight || 600) + " " + px + "px 'JetBrains Mono', ui-monospace, monospace"; }
-  function serif(px) { return "600 " + px + "px Fraunces, Georgia, serif"; }
+  function title(px) { return "600 " + px + "px Inter, system-ui, sans-serif"; }
 
   function drawStatic() {
     var c = staticLayer.getContext("2d");
@@ -154,7 +154,7 @@
     rr(c, L.x0, L.y0, L.x1 - L.x0, L.y1 - L.y0, 14);
     c.fillStyle = C.surface; c.fill();
     c.lineWidth = 1.4; c.strokeStyle = rgba(inkRgb, 0.45); c.stroke();
-    c.fillStyle = C.ink; c.font = serif(Math.min(22, (L.x1 - L.x0) * 0.2)); c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = C.ink; c.font = title(Math.min(22, (L.x1 - L.x0) * 0.2)); c.textAlign = "center"; c.textBaseline = "middle";
     c.fillText("LLM", (L.x0 + L.x1) / 2, (L.y0 + L.y1) / 2 - 7);
     c.fillStyle = C.muted; c.font = mono(9);
     c.fillText("+ LoRA adapter", (L.x0 + L.x1) / 2, (L.y0 + L.y1) / 2 + 13);
@@ -350,10 +350,13 @@
     out.textContent = "";
     var caret = ZT.el("span", { class: "caret", "aria-hidden": "true" });
     var txt = document.createTextNode("");
-    out.appendChild(txt); out.appendChild(caret);
+    /* the untyped rest is laid out but invisible, so the sections below never move */
+    var rest = ZT.el("span", { class: "untyped", "aria-hidden": "true", text: text });
+    out.appendChild(txt); out.appendChild(caret); out.appendChild(rest);
     typeTimer = setInterval(function () {
       i += 2;
       txt.data = text.slice(0, i);
+      rest.textContent = text.slice(i);
       if (i >= text.length) { clearInterval(typeTimer); setTimeout(function () { if (caret.parentNode) caret.parentNode.removeChild(caret); }, 900); }
     }, 16);
   }

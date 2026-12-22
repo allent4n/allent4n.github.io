@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-detail="3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Publications &amp; Lab · Zusheng (Allen) Tan</title>
+  <meta name="description" content="Publications by Zusheng (Allen) Tan, with search, filters, abstracts and BibTeX, and the Lab: interactive simulations of BridgeNet, differential evolution and federated learning.">
+  <meta name="author" content="Zusheng (Allen) Tan">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f4e6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202025" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://allent4n.github.io/publications/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Publications &amp; Lab · Zusheng (Allen) Tan">
+  <meta property="og:description" content="Papers on multimodal summarization, evolutionary computation and federated learning, and simulations of their ideas you can play with.">
+  <meta property="og:url" content="https://allent4n.github.io/publications/">
+  <meta property="og:image" content="https://allent4n.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/Inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <script>
+    /* Apply the saved theme before first paint (no flash). */
+    (function () {
+      try {
+        var d = document.documentElement;
+        var t = localStorage.getItem("zt-theme");
+        if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        d.classList.add("js");
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+<body data-page="publications" data-home="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<div class="layout">
+  <!-- ============ Phone bar (small screens) ============ -->
+  <header class="navbar" id="siteHeader">
+    <div class="navbar-inner">
+      <a class="brand" href="../" aria-label="Zusheng Tan, home">
+        <img class="brand-mark" src="../assets/img/icons/logo.svg" alt="" width="24" height="24">
+        <span class="brand-name">Zusheng Tan</span>
+      </a>
+      <div class="navbar-actions">
+        <button class="icon-btn" type="button" data-palette aria-label="Search Ctrl K" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Menus are built from `nav` in assets/js/data.js -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu" hidden></nav>
+  </header>
+
+  <!-- ============ Sidebar (large screens) ============ -->
+  <aside class="sidebar" aria-label="Site">
+    <div class="sidebar-section sidebar-title">
+      <a class="brand" href="../" aria-label="Zusheng Tan, home">
+        <img class="brand-mark" src="../assets/img/icons/logo.svg" alt="" width="24" height="24">
+        <span class="brand-name">Zusheng Tan</span>
+      </a>
+      <div class="sidebar-tools">
+        <button class="icon-btn" type="button" data-palette aria-label="Search Ctrl K" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      </div>
+    </div>
+    <div class="sidebar-section sidebar-blurb">
+      <p>I'm <a href="../#about">Allen</a>, Chief AI Engineer building multimodal AI, from LLMs that summarize science to sensing for elderly care.</p>
+    </div>
+    <div class="sidebar-section">
+      <nav class="page-nav" id="pageNav" aria-label="Pages"></nav>
+    </div>
+    <div class="sidebar-section sidebar-toc">
+      <p class="sidebar-label" id="tocLabel">On this page</p>
+      <nav class="section-nav" id="sectionNav" aria-labelledby="tocLabel"></nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-section">
+        <nav class="sidebar-links" aria-label="Profiles">
+          <a href="mailto:allentan@ln.hk" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=stTO7pwAAAAJ&amp;hl=en" target="_blank" rel="me noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></a>
+          <a href="https://github.com/allent4n" target="_blank" rel="me noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+          <a href="https://orcid.org/0009-0003-0720-8576" target="_blank" rel="me noopener" aria-label="ORCID"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a>
+          <a href="../assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></a>
+        </nav>
+      </div>
+      <nav class="sidebar-sub-links" aria-label="More">
+        <a href="../assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">CV</a><span class="divider" aria-hidden="true"></span><a href="#publications">Papers</a><span class="divider" aria-hidden="true"></span><a href="https://github.com/allent4n" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+  <main id="main" class="main-content">
+    <!-- ============ Publications & Lab ============ -->
+    <header class="page-hero" id="top">
+      <h1 id="pageTitle">
+        <img class="brand-mark" src="../assets/img/icons/logo.svg" alt="" width="24" height="24">
+        Publications &amp; Lab
+      </h1>
+      <p class="page-sub">3 simulations to play with · <span data-stat="papers">17</span> peer-reviewed papers</p>
+    </header>
+
+    <!-- ============ Lab ============ -->
+    <section class="page-section" id="lab" aria-labelledby="labTitle">
+      <h2 id="labTitle">Lab</h2>
+      <p>Don't just read about it. <em>Play with it.</em> Small, honest simulations of ideas from my papers. They run entirely in your browser.</p>
+
+      <figure class="lab card hero-viz" id="fusion" aria-labelledby="fusionCaption">
+        <div class="viz-head">
+          <span class="viz-title"><span class="live-dot" aria-hidden="true"></span>BridgeNet, live</span>
+          <div class="modality-toggles" role="group" aria-label="Input modalities">
+            <button type="button" class="mod-chip" data-mod="text" aria-pressed="true"><i aria-hidden="true"></i>Text</button>
+            <button type="button" class="mod-chip" data-mod="image" aria-pressed="true"><i aria-hidden="true"></i>Figures</button>
+            <button type="button" class="mod-chip" data-mod="video" aria-pressed="true"><i aria-hidden="true"></i>Video</button>
+            <button type="button" class="mod-chip" data-mod="audio" aria-pressed="true"><i aria-hidden="true"></i>Audio</button>
+          </div>
+        </div>
+        <div class="fusion-stage">
+          <canvas id="fusionCanvas" role="img" aria-label="Animated diagram: tokens from text, figures, video and audio flow into eight learnable query slots, which pass a fixed-length embedding to a language model."></canvas>
+        </div>
+        <div class="fusion-output">
+          <div class="q-embed" aria-hidden="true" id="qEmbed"></div>
+          <div class="fusion-text">
+            <p class="out-label">Generated summary <span class="toy">(toy)</span></p>
+            <p class="out-summary" id="fusionSummary" aria-live="polite">Zusheng Tan builds LLMs that read the paper, study its figures, watch the talk and listen to the narration, and then answer with a summary plus the figure that says it best.</p>
+          </div>
+          <div class="ga-thumb" id="gaThumb" aria-hidden="true">
+            <svg viewBox="0 0 64 48"><rect x="1" y="1" width="62" height="46" rx="6" fill="var(--surface)" stroke="var(--line-2)"/><rect x="8" y="30" width="7" height="11" rx="1.5" fill="var(--m-text)"/><rect x="19" y="22" width="7" height="19" rx="1.5" fill="var(--m-image)"/><rect x="30" y="14" width="7" height="27" rx="1.5" fill="var(--m-video)"/><rect x="41" y="9" width="7" height="32" rx="1.5" fill="var(--m-audio)"/><path d="M8 12h18" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>graphical<br>abstract</span>
+          </div>
+        </div>
+        <figcaption id="fusionCaption">A toy version of <a href="../#journey">Uni-SciSum's BridgeNet</a>: tokens from each modality are absorbed by eight learnable queries into a fixed-length embedding an LLM can read. Toggle inputs to see the summary change.</figcaption>
+      </figure>
+
+
+      <!-- Evolution Lab -->
+      <article class="lab card" id="evolab" aria-labelledby="evoTitle">
+        <header class="lab-head">
+          <div>
+            <p class="lab-kicker" style="--tc: var(--t2)"><span class="theme-dot" aria-hidden="true"></span>Evolutionary computation</p>
+            <h3 id="evoTitle">Evolution Lab</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="evoPlay" aria-pressed="false"><span class="when-paused">▶ Run</span><span class="when-playing">❚❚ Pause</span></button>
+            <button type="button" class="btn btn-sm" id="evoStep">Step</button>
+            <button type="button" class="btn btn-sm" id="evoReset">Reset</button>
+          </div>
+        </header>
+        <div class="lab-grid">
+          <div class="evo-stage">
+            <canvas id="evoCanvas" role="img" aria-label="Optimization landscape with a population of candidate solutions. Darker regions are lower (better). Hatched circles are infeasible zones."></canvas>
+            <p class="stage-hint" id="evoHint">Click the map to add a forbidden zone · click a zone to remove it</p>
+            <dl class="evo-stats" aria-live="polite" id="evoStats">
+              <div><dt>Generation</dt><dd id="evoGen">0</dd></div>
+              <div><dt>Best f</dt><dd id="evoBest">–</dd></div>
+              <div><dt>Feasible</dt><dd id="evoFeas">–</dd></div>
+              <div><dt id="evoOptLabel">Optima found</dt><dd id="evoOpt">–</dd></div>
+            </dl>
+            <div class="spark-wrap">
+              <p class="spark-title">Best objective by generation <span>(log scale)</span></p>
+              <svg id="evoSpark" class="spark" viewBox="0 0 320 96" role="img" aria-label="Line chart of the best objective value per generation"></svg>
+              <div class="spark-tip" id="evoSparkTip" hidden></div>
+            </div>
+          </div>
+          <div class="evo-side">
+            <div class="lab-text">
+              <p>This is DE/rand/1/bin with optional crowding (niching), ε-level constraint handling (the tolerance shrinks over generations) and a gradient-based repair that pushes infeasible offspring out along the constraint gradient. These ingredients echo our work on multiple-optima search (<a href="#pub-tetci" data-goto-pub="tetci">TETCI</a>), ε-constrained DE with adaptive gradient repair (<a href="#pub-asoc" data-goto-pub="asoc">ASOC</a>) and AGM-DE (<a href="#pub-iot" data-goto-pub="iot">IoT-J</a>), reduced to two dimensions so you can see them.</p>
+            </div>
+
+            <div class="controls">
+              <label class="field">
+                <span>Landscape</span>
+                <select id="evoFn">
+                  <option value="himmelblau">Himmelblau (4 global optima)</option>
+                  <option value="camel">Six-hump camel (2 global, 4 local)</option>
+                  <option value="rastrigin">Rastrigin (many local optima)</option>
+                </select>
+              </label>
+              <div class="toggles">
+                <label class="switch"><input type="checkbox" id="evoNiche" checked><span class="track" aria-hidden="true"></span><span>Niching (find all optima)</span></label>
+                <label class="switch"><input type="checkbox" id="evoEps" checked><span class="track" aria-hidden="true"></span><span>ε-constraint handling</span></label>
+                <label class="switch"><input type="checkbox" id="evoRepair" checked><span class="track" aria-hidden="true"></span><span>Gradient repair</span></label>
+              </div>
+              <label class="field range"><span>Mutation F <output id="evoFOut">0.5</output></span><input type="range" id="evoF" min="0.1" max="1" step="0.05" value="0.5"></label>
+              <label class="field range"><span>Crossover CR <output id="evoCROut">0.9</output></span><input type="range" id="evoCR" min="0" max="1" step="0.05" value="0.9"></label>
+              <label class="field range"><span>Population <output id="evoNPOut">60</output></span><input type="range" id="evoNP" min="20" max="120" step="10" value="60"></label>
+              <label class="field range"><span>Speed <span><output id="evoSpeedOut">8</output> gen/s</span></span><input type="range" id="evoSpeed" min="1" max="30" step="1" value="8"></label>
+              <div class="mini-actions">
+                <button type="button" class="chip-link" id="evoAddZone">+ Random zone</button>
+                <button type="button" class="chip-link" id="evoClearZones">Clear zones</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Federated round -->
+      <article class="lab card" id="fedsim" aria-labelledby="fedTitle">
+        <header class="lab-head">
+          <div>
+            <p class="lab-kicker" style="--tc: var(--t3)"><span class="theme-dot" aria-hidden="true"></span>Federated learning &amp; IoT</p>
+            <h3 id="fedTitle">A federated round, slowed down</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="fedRound">Run one round</button>
+            <button type="button" class="btn btn-sm" id="fedAuto" aria-pressed="false"><span class="when-paused">Auto-run</span><span class="when-playing">Stop</span></button>
+            <button type="button" class="btn btn-sm" id="fedReset">Reset</button>
+          </div>
+        </header>
+        <div class="lab-grid fed-grid">
+          <div class="fed-stage" role="region" aria-label="Federated round diagram" tabindex="0">
+            <svg id="fedSvg" viewBox="0 0 640 380" role="img" aria-label="Five facilities connected to a server. Each round, facilities train locally, upload encrypted updates, and receive an aggregated global model."></svg>
+            <p class="stage-hint" id="fedPhase" aria-live="polite">Ready. Press “Run one round”.</p>
+          </div>
+          <div class="fed-side">
+            <div class="lab-text">
+              <p>Inspired by <a href="#pub-jnca24" data-goto-pub="jnca24">FedLSTMA (JNCA 2024)</a>: smart-toilet sensors at two university blocks, an office and a mall train LSTM autoencoders for anomaly-based maintenance, and fully homomorphic encryption protects the updates so the server aggregates without seeing any weights. The curves are a synthetic illustration of the paper's qualitative finding (knowledge transfer to a cold-start site), not its reported numbers.</p>
+            </div>
+            <div class="controls">
+              <div class="seg" role="radiogroup" aria-label="Training mode">
+                <button type="button" role="radio" aria-checked="true" data-fedmode="fed">Federated</button>
+                <button type="button" role="radio" aria-checked="false" data-fedmode="local">Local only</button>
+              </div>
+              <label class="switch"><input type="checkbox" id="fedFhe" checked><span class="track" aria-hidden="true"></span><span>Encrypt updates (FHE)</span></label>
+            </div>
+            <div class="spark-wrap">
+              <p class="spark-title">Anomaly-detection error by round <span>(lower is better · synthetic)</span></p>
+              <div class="legend" id="fedLegend"></div>
+              <svg id="fedChart" class="spark" viewBox="0 0 320 150" role="img" aria-label="Line chart of error by round for existing facilities and the new facility"></svg>
+              <div class="spark-tip" id="fedTip" hidden></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ Publications ============ -->
+    <section class="page-section" id="publications" aria-labelledby="pubsTitle">
+      <h2 id="pubsTitle">Publications</h2>
+      <p class="no-print">Papers, with filters. <em>And BibTeX that just works.</em></p>
+      <p class="section-intro"><span class="legend-inline"><b>†</b> equal contribution</span><span class="legend-inline"><b>*</b> corresponding author</span><span class="legend-inline" id="citeSource">Citation counts via OpenAlex</span></p>
+
+      <div class="pub-toolbar" role="search">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Search publications</span>
+          <input type="search" id="pubSearch" placeholder="Search titles, co-authors, venues… ( / )" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="seg" role="radiogroup" aria-label="Publication type" id="pubType">
+          <button type="button" role="radio" aria-checked="true" data-type="all">All</button>
+          <button type="button" role="radio" aria-checked="false" data-type="journal">Journals</button>
+          <button type="button" role="radio" aria-checked="false" data-type="conference">Conferences</button>
+          <button type="button" role="radio" aria-checked="false" data-type="thesis">Thesis</button>
+        </div>
+        <div class="toolbar-right">
+          <label class="switch small"><input type="checkbox" id="pubLead"><span class="track" aria-hidden="true"></span><span>Lead author</span></label>
+          <label class="field inline"><span class="sr-only">Sort</span>
+            <select id="pubSort"><option value="year">Newest first</option><option value="cites">Most cited</option></select>
+          </label>
+          <div class="seg" role="radiogroup" aria-label="View" id="pubView">
+            <button type="button" role="radio" aria-checked="true" data-view="list">List</button>
+            <button type="button" role="radio" aria-checked="false" data-view="graph">Co-authors</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-filters">
+        <div class="theme-filters" role="group" aria-label="Filter by research theme (also the chart legend)" id="themeFilters"></div>
+        <div class="active-filters" id="activeFilters"></div>
+      </div>
+
+      <div class="pub-chart card">
+        <div class="pc-chart">
+          <p class="spark-title">Publications per year, by theme <span>(click a column to filter)</span></p>
+          <svg id="yearChart" viewBox="0 0 420 150" role="group" aria-label="Stacked column chart of publications per year by research theme. Each column is a button that filters the list by year."></svg>
+          <div class="spark-tip" id="yearTip" hidden></div>
+          <div class="sr-only"><table id="yearTable"></table></div>
+        </div>
+        <div class="pc-side">
+          <dl class="pc-mix" id="pubMix"></dl>
+          <button type="button" class="btn btn-sm" id="downloadBib">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>
+            Download .bib
+          </button>
+        </div>
+      </div>
+
+      <p class="pub-count" id="pubCount" aria-live="polite"></p>
+      <div id="pubList" class="pub-list"></div>
+      <div id="pubGraph" class="pub-graph card" hidden>
+        <svg id="graphSvg" viewBox="0 0 900 560" role="img" aria-label="Co-author network. Node size is the number of joint papers."></svg>
+        <div class="spark-tip" id="graphTip" hidden></div>
+        <p class="stage-hint">Node size = joint papers · colour = main shared theme · click a co-author to filter the list</p>
+      </div>
+      <noscript><p>Enable JavaScript for the interactive list, or see <a href="https://scholar.google.com/citations?user=stTO7pwAAAAJ&amp;hl=en">Google Scholar</a>.</p></noscript>
+    </section>
+  </main>
+    <footer class="site-footer">
+      <p>© 2026 Zusheng (Allen) Tan · Hand-built with HTML, CSS &amp; vanilla JS · No trackers, no cookies</p>
+      <p class="footer-meta">Last updated <span id="updated">December 2026</span> · Press <kbd>?</kbd> for shortcuts · <a href="#top">Back to top ↑</a></p>
+    </footer>
+  </div>
+</div>
+
+  <!-- Command palette -->
+  <dialog class="palette" id="palette" aria-label="Search and commands">
+    <div class="palette-box">
+      <div class="palette-input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="paletteInput" placeholder="Jump to a section, paper or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox" aria-label="Results"></ul>
+      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></div>
+    </div>
+  </dialog>
+
+  <!-- BibTeX dialog -->
+  <dialog class="modal" id="bibDialog" aria-labelledby="bibTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="bibTitle">BibTeX</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <pre class="bib-pre" id="bibPre" tabindex="0"></pre>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="bibCopy">Copy BibTeX</button>
+        <button type="button" class="btn btn-sm" id="bibCiteCopy">Copy formatted citation</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Figure lightbox -->
+  <dialog class="modal modal-wide" id="figDialog" aria-labelledby="figTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="figTitle">Figure</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <figure class="fig-frame"><img id="figImg" alt=""><figcaption id="figCap"></figcaption></figure>
+    </div>
+  </dialog>
+
+  <!-- Shortcuts -->
+  <dialog class="modal" id="keysDialog" aria-labelledby="keysTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="keysTitle">Keyboard shortcuts</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <dl class="keys">
+        <div><dt><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>K</kbd></dt><dd>Search sections, papers and actions</dd></div>
+        <div><dt><kbd>/</kbd></dt><dd>Search publications</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>Toggle light / dark</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>This help</dd></div>
+      </dl>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/hero.js" defer></script>
+  <script src="../assets/js/evolab.js" defer></script>
+  <script src="../assets/js/fedsim.js" defer></script>
+  <script src="../assets/js/pubs.js" defer></script>
+</body>
+</html>

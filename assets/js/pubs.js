@@ -470,7 +470,7 @@
     });
     var meG = S("g", { class: "g-node is-near" });
     meG.appendChild(S("circle", { cx: G.cx, cy: G.cy, r: 34, fill: "var(--surface)", stroke: "var(--accent)", "stroke-width": 2.5 }));
-    meG.appendChild(S("image", { href: "assets/img/avatar.jpg", x: G.cx - 31, y: G.cy - 31, width: 62, height: 62, "clip-path": "url(#meClip)", preserveAspectRatio: "xMidYMid slice" }));
+    meG.appendChild(S("image", { href: ZT.home + "assets/img/avatar.jpg", x: G.cx - 31, y: G.cy - 31, width: 62, height: 62, "clip-path": "url(#meClip)", preserveAspectRatio: "xMidYMid slice" }));
     meG.appendChild(S("text", { x: G.cx, y: G.cy + 52, "text-anchor": "middle", class: "g-me" }, ME));
     nodesG.appendChild(meG);
     G.nodes.forEach(function (nd) {
@@ -581,32 +581,6 @@
     });
   });
 
-  /* ---------- news ---------- */
-  var newsList = $("newsList"), newsMore = $("newsMore"), newsOpen = false;
-  function renderNews() {
-    if (!newsList) return;
-    newsList.textContent = "";
-    var items = SITE.news || [], limit = newsOpen ? items.length : 6;
-    var fmt = function (d) {
-      var parts = d.split("-");
-      if (parts.length < 2) return d;
-      return new Date(+parts[0], +parts[1] - 1, 1).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
-    };
-    items.slice(0, limit).forEach(function (n, i) {
-      var li = el("li", { class: i < 2 ? "is-new" : null }, [el("time", { datetime: n.date, text: fmt(n.date) })]);
-      var p = el("p", null, [n.text]);
-      if (n.pub && byId[n.pub]) p.appendChild(el("button", { type: "button", class: "linklike nlink", "data-goto-pub": n.pub, text: "See paper →" }));
-      li.appendChild(p);
-      newsList.appendChild(li);
-    });
-    if (newsMore) {
-      newsMore.hidden = items.length <= 6;
-      newsMore.textContent = newsOpen ? "Show fewer" : "Show all news (" + items.length + ")";
-      newsMore.setAttribute("aria-expanded", newsOpen ? "true" : "false");
-    }
-  }
-  if (newsMore) newsMore.addEventListener("click", function () { newsOpen = !newsOpen; renderNews(); });
-
   /* ---------- public API ---------- */
   ZT.gotoPub = function (id) {
     var p = byId[id];
@@ -619,20 +593,15 @@
     node.scrollIntoView({ behavior: ZT.reduced() ? "auto" : "smooth", block: "center" });
     node.classList.remove("is-flash"); void node.offsetWidth; node.classList.add("is-flash");
   };
-  ZT.filterTheme = function (id) {
-    resetFilters();
-    state.themes = [id];
-    setView("list");
-    render();
-    var t = $("publications");
-    if (t) t.scrollIntoView({ behavior: ZT.reduced() ? "auto" : "smooth", block: "start" });
-  };
   ZT.downloadBib = downloadBib;
 
+  /* "Show papers" links on the main page: publications/?theme=<id> */
+  var asked = new URLSearchParams(location.search).get("theme");
+  if (TCOL[asked]) state.themes = [asked];
+
   render();
-  renderNews();
   ZT.onIdle(refreshCites);
-  /* deep link from other pages and the palette: index.html#pub-<id> */
+  /* deep link from other pages and the palette: publications/#pub-<id> */
   if (/^#pub-/.test(location.hash)) {
     var linked = location.hash.slice(5);
     setTimeout(function () { ZT.gotoPub(linked); }, 80);

@@ -20,7 +20,7 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["index.html", "projects/index.html", "travel/index.html", "404.html"]
+PAGES = ["index.html", "projects/index.html", "publications/index.html", "travel/index.html", "404.html"]
 PRIVATE = {"My CV updated final.pdf"}  # kept out of git by .gitignore; never link it
 problems, warnings = [], []
 

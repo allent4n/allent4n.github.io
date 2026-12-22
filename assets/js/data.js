@@ -1,8 +1,8 @@
 /* =====================================================================
    SITE CONTENT — edit this file to update the website.
    Everything rendered from data (menus, publications, news, journey,
-   co-author graph, class videos) lives here. Static prose (About, Research
-   themes, Education, Service, Contact) lives in index.html.
+   co-author graph, class videos) lives here. Static prose (About, Research,
+   Awards & service, Experience) lives in index.html.
 
    Author markers:  † = equal contribution (co-first)   * = corresponding
    Publications show the abstract (or overview); tldr/summary feed search only.
@@ -38,18 +38,11 @@ window.SITE = {
   nav: [
     { page: "home", label: "About me", href: "", icon: "home", sections: [
       { id: "about", label: "About" },
-      { id: "contact", label: "Contact" },
-      { id: "now", label: "Now" },
       { id: "news", label: "News" },
       { id: "research", label: "Research" },
       { id: "journey", label: "Summarization journey" },
-      { id: "publications", label: "Publications" },
-      { id: "experience", label: "Experience" },
-      { id: "education", label: "Education" },
-      { id: "teaching", label: "Teaching" },
       { id: "awards", label: "Awards & service" },
-      { id: "open-source", label: "Open source" },
-      { id: "lab", label: "Lab" }
+      { id: "experience", label: "Experience" }
     ] },
     { page: "projects", label: "Projects", href: "projects/", icon: "projects", sections: [
       { id: "smart-toilet", label: "Smart Toilet" },
@@ -58,6 +51,13 @@ window.SITE = {
       { id: "arcade", label: "AI arcade", sub: true },
       { id: "cohorts", label: "Cohorts", sub: true },
       { id: "lessons", label: "Class videos", sub: true }
+    ] },
+    { page: "publications", label: "Publications & Lab", href: "publications/", icon: "publications", sections: [
+      { id: "lab", label: "Lab" },
+      { id: "fusion", label: "BridgeNet", sub: true },
+      { id: "evolab", label: "Evolution Lab", sub: true },
+      { id: "fedsim", label: "Federated round", sub: true },
+      { id: "publications", label: "Publications" }
     ] }
   ],
 
