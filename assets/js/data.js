@@ -564,8 +564,10 @@ window.SITE = {
   /* AI for Kids lessons on the class YouTube channel (Lingnan AI Classes),
      listed on the Projects page. id = the YouTube video id.
      topic: robots · ml · recognition · games · setup · showcase
-     featured: shown at every detail level · summary: also shown at Summary
-     (Full shows everything) · text: optional one-liner, shown at Full. */
+     text: optional one-liner.
+     The two videos shown large (Student feedback, Closing ceremony 2023) are
+     cards in projects/index.html. All the others appear under the
+     "Show the course lessons" button. */
   lessons: [
     { id: "7bzSbSafX18", date: "2021-09-04", dur: "24:13", topic: "robots", title: "mBot: obstacle avoidance", text: "Program an mBot in mBlock to avoid obstacles with its ultrasonic sensor." },
     { id: "vGVFan4CXrw", date: "2021-09-18", dur: "19:46", topic: "robots", title: "mBot: line follower", summary: true, text: "Make the mBot follow a black line on the map." },

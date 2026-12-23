@@ -19,9 +19,9 @@ Edit on the `cover-story` branch. A change goes live a minute or two after it is
 | What | File |
 |---|---|
 | Introduction, **news**, research, awards, experience | `index.html` |
-| Smart Toilet and AI for Kids text | `projects/index.html` |
+| Smart Toilet and AI for Kids text, the two large class videos | `projects/index.html` |
 | Lab text | `publications/index.html` |
-| Publications, menus, email and profile links, summarization journey, class videos | `assets/js/data.js` |
+| Publications, menus, email and profile links, summarization journey, the class videos under the **Show** button | `assets/js/data.js` |
 | CV | `assets/cv/Zusheng-Tan-CV.pdf` |
 | Colours, fonts, layout | `assets/css/design.css` |
 

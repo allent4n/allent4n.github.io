@@ -54,18 +54,19 @@
   if (dlg) dlg.addEventListener("close", function () { frame.textContent = ""; });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-lesson]");
-    if (b) { e.preventDefault(); openLesson(b.getAttribute("data-lesson")); }
+    if (b && !(b.href && (e.ctrlKey || e.metaKey || e.shiftKey))) { e.preventDefault(); openLesson(b.getAttribute("data-lesson")); }
   });
 
   /* ---------- lesson library ---------- */
-  var seg = $("#lessonSeg"), grid = $("#lessonGrid"), countEl = $("#lessonCount"), moreBtn = $("#lessonMore");
-  var filter = "all", expanded = false;
-  /* every lesson in the chosen topic is shown */
-  function inTopic() { return lessons.filter(function (l) { return filter === "all" || l.topic === filter; }); }
-  function visible() { return inTopic(); }
+  var seg = $("#lessonSeg"), grid = $("#lessonGrid"), countEl = $("#lessonCount");
+  var filter = "all";
+  /* the videos shown large in projects/index.html are left out of the list under the button */
+  var large = $$(".feature-vid[data-lesson]").map(function (n) { return n.getAttribute("data-lesson"); });
+  var rest = lessons.filter(function (l) { return large.indexOf(l.id) < 0; });
+  function inTopic() { return rest.filter(function (l) { return filter === "all" || l.topic === filter; }); }
   function counts() {
     var c = {};
-    lessons.forEach(function (l) { c[l.topic] = (c[l.topic] || 0) + 1; });
+    rest.forEach(function (l) { c[l.topic] = (c[l.topic] || 0) + 1; });
     return c;
   }
   function renderSeg() {
@@ -87,7 +88,7 @@
   }
   function renderGrid() {
     if (!grid) return;
-    var list = visible();
+    var list = inTopic();
     grid.textContent = "";
     list.forEach(function (l) {
       var t = topicById[l.topic] || TOPICS[0];
@@ -109,19 +110,13 @@
     if (!list.length) grid.appendChild(el("li", { class: "lesson-empty", text: "No lessons in this topic." }));
     updateCount();
   }
-  function updateCount() {
-    if (!countEl) return;
-    var list = inTopic(), shown = visible().length;
-    if (moreBtn) {
-      moreBtn.hidden = shown === list.length && !expanded;
-      moreBtn.textContent = expanded ? "Show fewer" : "Show all " + list.length + " lessons";
-      moreBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
-    }
+  function summary(list) {
     var total = 0;
     list.forEach(function (l) { var p = (l.dur || "0:0").split(":"); total += (+p[0]) * 60 + (+p[1] || 0); });
     var mins = Math.round(total / 60);
-    countEl.textContent = (shown < list.length ? shown + " of " : "") + plural(list.length, "video") + " · " + (mins >= 60 ? Math.floor(mins / 60) + " h " + (mins % 60) + " min" : mins + " min");
+    return plural(list.length, "video") + " · " + (mins >= 60 ? Math.floor(mins / 60) + " h " + (mins % 60) + " min" : mins + " min");
   }
+  function updateCount() { if (countEl) countEl.textContent = summary(inTopic()); }
   if (seg) {
     seg.addEventListener("click", function (e) {
       var b = e.target.closest("[data-topic]");
@@ -140,11 +135,34 @@
       n.click();
     });
   }
-  if (moreBtn) moreBtn.addEventListener("click", function () {
-    expanded = !expanded;
-    renderGrid();
-    if (!expanded) { var head = $("#lessons"); if (head) head.scrollIntoView({ behavior: ZT.reduced() ? "auto" : "smooth", block: "start" }); }
-  });
+  /* one button shows the lessons, and hides them again */
+  var toggle = $("#lessonToggle"), panel = $("#lessonPanel"), hideBtn = $("#lessonHide");
+  function setOpen(open) {
+    if (!toggle || !panel) return;
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    $("#lessonToggleText").textContent = (open ? "Hide" : "Show") + " the " + rest.length + " course lessons";
+  }
+  if (toggle && panel) {
+    toggle.hidden = !rest.length;
+    $("#lessonToggleSub").textContent = "Robots, games, machine learning and recognition · " + summary(rest).split(" · ")[1];
+    setOpen(false);
+    toggle.addEventListener("click", function () { setOpen(panel.hidden); });
+    if (hideBtn) hideBtn.addEventListener("click", function () {
+      setOpen(false);
+      toggle.focus({ preventScroll: true });
+      toggle.scrollIntoView({ behavior: "instant", block: "center" });
+    });
+    /* "Watch its lessons" goes straight to the open list */
+    $$("[data-open-lessons]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        setOpen(true);
+        toggle.focus({ preventScroll: true });
+        toggle.scrollIntoView({ behavior: ZT.reduced() ? "auto" : "smooth", block: "start" });
+      });
+    });
+  }
   renderSeg();
   renderGrid();
 
@@ -161,7 +179,7 @@
     { g: "Projects", icon: "◎", label: "Smart Toilet simulator", sub: "Break a fan or sensor, watch the forecast", extra: "simulation predictive maintenance alert work order humidity ammonia temperature ventilation airflow leak", run: go("wcSim") },
     { g: "Projects", icon: "◎", label: "AI for Kids", sub: "Gifted Education Fund · EDB", extra: "primary school pupils children education bureau classes", run: go("ai-for-kids") },
     { g: "Projects", icon: "◎", label: "Three cohorts", sub: "2021–24 curricula", extra: "programme curriculum gamification cultural innovation", run: go("cohorts") },
-    { g: "Projects", icon: "▶", label: "Lesson videos", sub: plural(lessons.length, "lesson"), extra: "youtube lingnan ai classes", run: go("lessons") },
+    { g: "Projects", icon: "▶", label: "Class videos", sub: "Student feedback, closing ceremony, lessons", extra: "youtube lingnan ai classes", run: go("lessons") },
     { g: "Games", icon: "?", label: "Play: Guess the number", sub: "Search", extra: "binary search", run: game("guess") },
     { g: "Games", icon: "#", label: "Play: Noughts & crosses", sub: "Learning from experience", extra: "tic tac toe menace reinforcement learning", run: game("ttt") },
     { g: "Games", icon: "◔", label: "Play: Maze chase", sub: "Pathfinding", extra: "pac-man pacman ghost breadth-first search bfs", run: game("maze") },
