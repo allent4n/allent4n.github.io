@@ -1,13 +1,16 @@
 /* Small shared behaviours: "show all news" and scroll reveal. */
 (function () {
   "use strict";
+  function moreLabel() { return "Show all news (" + document.querySelectorAll(".news-item").length + ")"; }
+  function setCount() { var b = document.querySelector("[data-news-more]"); if (b) b.textContent = moreLabel(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setCount); else setCount();
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-news-more]");
     if (!b) return;
     var open = b.getAttribute("aria-expanded") !== "true", all = document.querySelectorAll(".news-item.is-extra");
     all.forEach(function (n) { n.hidden = !open; });
     b.setAttribute("aria-expanded", open ? "true" : "false");
-    b.textContent = open ? "Show fewer" : "Show all news (" + document.querySelectorAll(".news-item").length + ")";
+    b.textContent = open ? "Show fewer" : moreLabel();
   });
   /* [data-reveal] elements get .is-in when they enter the view */
   var r = document.querySelectorAll("[data-reveal]");
