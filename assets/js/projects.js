@@ -38,7 +38,7 @@
     if (!dlg || !frame || !/^[\w-]{11}$/.test(id)) return;
     frame.textContent = "";
     frame.appendChild(el("iframe", {
-      src: "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0",
+      src: "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1" + (/^http/.test(location.origin) ? "&origin=" + encodeURIComponent(location.origin) : ""),
       title: l.title + " (YouTube)",
       allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
       allowfullscreen: true,
@@ -49,6 +49,7 @@
     $("#videoMeta").textContent = [t ? t.label : "", l.date ? fmtDate(l.date) : "", l.dur || ""].filter(Boolean).join(" · ");
     $("#videoLink").href = "https://www.youtube.com/watch?v=" + id;
     ZT.openDialog(dlg);
+    document.dispatchEvent(new CustomEvent("zt:lesson", { detail: id }));
   }
   if (dlg) dlg.addEventListener("close", function () { frame.textContent = ""; });
   document.addEventListener("click", function (e) {

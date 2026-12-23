@@ -95,8 +95,8 @@
     c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
     c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
   }
-  function mono(px, weight) { return (weight || 600) + " " + px + "px 'JetBrains Mono', ui-monospace, monospace"; }
-  function title(px) { return "600 " + px + "px Inter, system-ui, sans-serif"; }
+  function mono(px, weight) { return (weight || 600) + " " + px + "px 'Barlow Condensed', ui-monospace, monospace"; }
+  function title(px) { return "600 " + px + "px Source Serif 4, system-ui, sans-serif"; }
 
   function drawStatic() {
     var c = staticLayer.getContext("2d");
@@ -134,7 +134,7 @@
       c.strokeStyle = rgba(RGB[L.m], on ? 0.95 : 0.35);
       c.stroke();
       c.fillStyle = on ? C.ink : C.muted;
-      c.font = "600 " + Math.min(12.5, L.h * 0.45) + "px Inter, system-ui, sans-serif";
+      c.font = "600 " + Math.min(12.5, L.h * 0.45) + "px Source Serif 4, system-ui, sans-serif";
       c.textBaseline = "middle";
       c.fillText(LABEL[L.m] + (on ? "" : " · off"), L.x + 9, L.y + L.h / 2 + 0.5);
     });

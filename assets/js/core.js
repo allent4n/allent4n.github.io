@@ -78,7 +78,7 @@
   /* ---------- theme ---------- */
   /* every [data-theme-toggle] button (sidebar and phone bar) flips light / dark */
   var themeBtns = $$("[data-theme-toggle]");
-  function effectiveTheme() { return root.getAttribute("data-theme") || (mqDark.matches ? "dark" : "light"); }
+  function effectiveTheme() { return root.getAttribute("data-theme") || "light"; }
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
     $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", t === "dark" ? "#202025" : "#f8f4e6"); });
@@ -100,10 +100,9 @@
       }).catch(function () {});
     } else applyTheme(next);
   }
-  if (!store.get("zt-theme")) root.setAttribute("data-theme", mqDark.matches ? "dark" : "light");
-  applyTheme(effectiveTheme());
+  
   (mqDark.addEventListener ? mqDark.addEventListener.bind(mqDark, "change") : mqDark.addListener.bind(mqDark))(function () {
-    if (!store.get("zt-theme")) applyTheme(mqDark.matches ? "dark" : "light");
+    
   });
   themeBtns.forEach(function (b) { b.addEventListener("click", function () { toggleTheme(b); }); });
 
@@ -124,9 +123,7 @@
   var pageKey = document.body.getAttribute("data-page") || "home";
   var thisPage = NAV.filter(function (p) { return p.page === pageKey; })[0];
   /* page icons are pixel art in assets/img/icons/ (drawn by tools/pixel_icons.py) */
-  function icon(name, cls) {
-    return el("img", { src: home + "assets/img/icons/" + name + ".svg", class: cls || "nav-icon", alt: "", width: "24", height: "24", "aria-hidden": "true" });
-  }
+  function icon() { return null; }
   function pageHref(p) { return p.page === pageKey ? "#top" : (home + p.href) || "./"; }
   function sectionHref(p, s) { return (p.page === pageKey ? "" : home + p.href) + "#" + s.id; }
 
@@ -333,7 +330,6 @@
       { g: "Publications & Lab", icon: "§", label: "Evolution Lab", sub: "Interactive DE demo", run: at("publications", "evolab") },
       { g: "Publications & Lab", icon: "§", label: "Federated round simulator", sub: "Interactive FL demo", run: at("publications", "fedsim") },
       { g: "Publications & Lab", icon: "§", label: "Publications", sub: "Filter, search, BibTeX", run: at("publications", "publications") },
-      { g: "Actions", icon: "◐", label: "Toggle light / dark theme", sub: "T", run: function () { toggleTheme(); } },
       { g: "Actions", icon: "@", label: "Copy email address", sub: SITE.profile.email, run: function () { copy(SITE.profile.email, "Email address"); } },
       L.cv ? { g: "Actions", icon: "↓", label: "Download CV (PDF)", sub: "PDF", run: open(home + L.cv) } : null,
       { g: "Actions", icon: "{}", label: "Download all BibTeX", sub: ".bib", run: function () { if (ZT.downloadBib) ZT.downloadBib(true); else location.href = home + "publications/#publications"; } },
@@ -453,8 +449,7 @@
     }
     if (isTyping(e) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (document.querySelector("dialog[open]")) return;
-    if (e.key === "t" || e.key === "T") toggleTheme();
-    else if (e.key === "?") openDialog($("#keysDialog"));
+    if (e.key === "?") openDialog($("#keysDialog"));
     else if (e.key === "/") {
       var s = $("#pubSearch");
       if (s) { e.preventDefault(); s.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" }); setTimeout(function () { s.focus({ preventScroll: true }); }, reduced() ? 0 : 350); }

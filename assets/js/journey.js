@@ -37,7 +37,7 @@
   function label(x, y, lines, opts) {
     opts = opts || {};
     lines = Array.isArray(lines) ? lines : [lines];
-    var t = S("text", { x: x, y: y - (lines.length - 1) * 7, "text-anchor": opts.anchor || "middle", "dominant-baseline": "middle", fill: opts.fill || "var(--ink)", "font-size": opts.size || 12, "font-weight": opts.weight || 600, "font-family": opts.mono ? "JetBrains Mono, monospace" : "Inter, system-ui, sans-serif", "letter-spacing": opts.mono ? ".04em" : null });
+    var t = S("text", { x: x, y: y - (lines.length - 1) * 7, "text-anchor": opts.anchor || "middle", "dominant-baseline": "middle", fill: opts.fill || "var(--ink)", "font-size": opts.size || 12, "font-weight": opts.weight || 600, "font-family": opts.mono ? "Barlow Condensed, monospace" : "Source Serif 4, system-ui, sans-serif", "letter-spacing": opts.mono ? ".04em" : null });
     lines.forEach(function (ln, i) { t.appendChild(S("tspan", { x: x, dy: i === 0 ? 0 : 14 }, ln)); });
     return t;
   }

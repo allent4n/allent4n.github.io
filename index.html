@@ -1,288 +1,83 @@
 <!doctype html>
-<html lang="en" data-detail="3">
+<html lang="en" data-theme="light" data-detail="3" class="js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Zusheng (Allen) Tan · Multimodal LLMs & Scientific Summarization</title>
-  <meta name="description" content="Zusheng (Allen) Tan is Chief AI Engineer at Hong Kong Goodfield Artificial Intelligence Limited, with a PhD in Data Science from Lingnan University. Multimodal large language models for scientific summarization, multimodal sensing for elderly care, evolutionary optimization and privacy-preserving federated learning.">
-  <meta name="author" content="Zusheng (Allen) Tan">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f8f4e6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#202025" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="https://allent4n.github.io/">
-
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Zusheng (Allen) Tan · Multimodal LLMs & Scientific Summarization">
-  <meta property="og:description" content="Chief AI Engineer at Hong Kong Goodfield AI, PhD in Data Science from Lingnan University. Multimodal LLMs that read papers, figures, talks and audio, and answer with summaries that show as well as tell.">
-  <meta property="og:url" content="https://allent4n.github.io/">
-  <meta property="og:image" content="https://allent4n.github.io/assets/img/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-
-  <link rel="preload" href="assets/fonts/Inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css">
-
-  <script>
-    /* Publications and Lab have their own page now; old links to them (/#pub-lens, /#lab…) still work. */
-    if (/^#(publications|lab|fusion|evolab|fedsim|pub-.+)$/.test(location.hash)) location.replace("publications/" + location.hash);
-    /* Apply the saved theme before first paint (no flash). */
-    (function () {
-      try {
-        var d = document.documentElement;
-        var t = localStorage.getItem("zt-theme");
-        if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
-        d.classList.add("js");
-      } catch (e) {}
-    })();
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Zusheng Tan",
-    "alternateName": ["Allen Tan", "TAN Zusheng"],
-    "url": "https://allent4n.github.io/",
-    "image": "https://allent4n.github.io/assets/img/portrait.jpg",
-    "email": "mailto:allentan@ln.hk",
-    "jobTitle": "Chief AI Engineer",
-    "worksFor": { "@type": "Organization", "name": "Hong Kong Goodfield Artificial Intelligence Limited" },
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "Lingnan University", "url": "https://www.ln.edu.hk/" },
-      { "@type": "CollegeOrUniversity", "name": "Hong Kong Baptist University" }
-    ],
-    "award": ["First Prize in Data Visualization, University of Perugia (2019)", "Merit Scholarship, Hong Kong Baptist University (2019)"],
-    "knowsAbout": ["Multimodal summarization", "Large language models", "Natural language processing", "Multimodal sensing", "Evolutionary computation", "Federated learning"],
-    "sameAs": [
-      "https://scholar.google.com/citations?user=stTO7pwAAAAJ",
-      "https://orcid.org/0009-0003-0720-8576",
-      "https://github.com/allent4n"
-    ]
-  }
-  </script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zusheng (Allen) Tan · Multimodal LLMs &amp; Scientific Summarization</title>
+<meta name="description" content="Zusheng (Allen) Tan is Chief AI Engineer at Hong Kong Goodfield Artificial Intelligence Limited, with a PhD in Data Science from Lingnan University."><meta name="author" content="Zusheng (Allen) Tan">
+<meta name="theme-color" content="#1b22d6">
+<link rel="canonical" href="https://allent4n.github.io/"><meta property="og:url" content="https://allent4n.github.io/">
+<meta property="og:title" content="Zusheng (Allen) Tan · Multimodal LLMs &amp; Scientific Summarization"><meta property="og:description" content="Zusheng (Allen) Tan is Chief AI Engineer at Hong Kong Goodfield Artificial Intelligence Limited, with a PhD in Data Science from Lingnan University."><meta property="og:image" content="https://allent4n.github.io/assets/img/og-image.png">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="assets/css/widgets.css"><link rel="stylesheet" href="assets/css/design.css">
 </head>
-<body data-page="home">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="page-home" data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Print-only CV header -->
-  <div class="print-only print-header">
-    <h1>Zusheng (Allen) Tan</h1>
-    <p>Chief AI Engineer, Hong Kong Goodfield Artificial Intelligence Limited · PhD in Data Science, Lingnan University · allentan@ln.hk · allent4n.github.io · ORCID 0009-0003-0720-8576 · github.com/allent4n</p>
-  </div>
-
-<div class="layout">
-  <!-- ============ Phone bar (small screens) ============ -->
-  <header class="navbar" id="siteHeader">
-    <div class="navbar-inner">
-      <a class="brand" href="#top" aria-label="Zusheng Tan, home">
-        <img class="brand-mark" src="assets/img/icons/logo.svg" alt="" width="24" height="24">
-        <span class="brand-name">Zusheng Tan</span>
-      </a>
-      <div class="navbar-actions">
-        <button class="icon-btn" type="button" data-palette aria-label="Search Ctrl K" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-          <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-    </div>
-    <!-- Menus are built from `nav` in assets/js/data.js -->
-    <nav class="mobile-nav" id="mobileNav" aria-label="Menu" hidden></nav>
-  </header>
-
-  <!-- ============ Sidebar (large screens) ============ -->
-  <aside class="sidebar" aria-label="Site">
-    <div class="sidebar-section sidebar-title">
-      <a class="brand" href="#top" aria-label="Zusheng Tan, home">
-        <img class="brand-mark" src="assets/img/icons/logo.svg" alt="" width="24" height="24">
-        <span class="brand-name">Zusheng Tan</span>
-      </a>
-      <div class="sidebar-tools">
-        <button class="icon-btn" type="button" data-palette aria-label="Search Ctrl K" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-      </div>
-    </div>
-    <div class="sidebar-section sidebar-blurb">
-      <p>I'm <a href="#about">Allen</a>, Chief AI Engineer building multimodal AI, from LLMs that summarize science to sensing for elderly care.</p>
-    </div>
-    <div class="sidebar-section">
-      <nav class="page-nav" id="pageNav" aria-label="Pages"></nav>
-    </div>
-    <div class="sidebar-section sidebar-toc">
-      <p class="sidebar-label" id="tocLabel">On this page</p>
-      <nav class="section-nav" id="sectionNav" aria-labelledby="tocLabel"></nav>
-    </div>
-    <div class="sidebar-bottom">
-      <div class="sidebar-section">
-        <nav class="sidebar-links" aria-label="Profiles">
-          <a href="mailto:allentan@ln.hk" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
-          <a href="https://scholar.google.com/citations?user=stTO7pwAAAAJ&amp;hl=en" target="_blank" rel="me noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></a>
-          <a href="https://github.com/allent4n" target="_blank" rel="me noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
-          <a href="https://orcid.org/0009-0003-0720-8576" target="_blank" rel="me noopener" aria-label="ORCID"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a>
-          <a href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></a>
-        </nav>
-      </div>
-      <nav class="sidebar-sub-links" aria-label="More">
-        <a href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">CV</a><span class="divider" aria-hidden="true"></span><a href="publications/#publications">Papers</a><span class="divider" aria-hidden="true"></span><a href="https://github.com/allent4n" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-  </aside>
-
-  <div class="main-wrapper">
-  <main id="main" class="main-content">
-    <!-- ============ About me ============ -->
-    <header class="page-hero" id="top">
-      <h1 id="pageTitle">
-        <img class="brand-mark" src="assets/img/icons/logo.svg" alt="" width="24" height="24">
-        About Me
-      </h1>
-      <p class="page-sub">Chief AI Engineer · Hong Kong Goodfield AI · PhD, Lingnan University</p>
-    </header>
-
-    <section class="page-section intro" id="about" aria-labelledby="pageTitle">
-      <h2 class="print-only">Profile</h2>
-      <figure class="image-float portrait">
-        <picture>
-          <source srcset="assets/img/portrait.webp" type="image/webp">
-          <img src="assets/img/portrait.jpg" width="640" height="800" alt="Zusheng (Allen) Tan, wearing glasses and red and gold doctoral robes, seated in an auditorium at the Lingnan University graduation ceremony" decoding="async">
-        </picture>
-        <figcaption>PhD graduation day at Lingnan University. <a href="publications/#pub-thesis">Read the thesis →</a></figcaption>
-      </figure>
-      <p>Ciao~ My name is <strong>TAN Zusheng, Allen</strong>. I obtained an M.Sc. degree in Information Systems from the Department of Computer Science at Hong Kong Baptist University in 2019, and subsequently received my Ph.D. from <a href="https://www.ln.edu.hk/sds" target="_blank" rel="noopener"><strong><em>School of Data Science at Lingnan University, Hong Kong</em></strong></a> in 2025.</p>
-      <p>I have been working in the research field including Information Systems (IS) and Federated Learning (FL) before. Currently, I am working with <a href="https://billy322.github.io/" target="_blank" rel="noopener"><strong><em>Prof. Billy Chiu</em></strong></a> on projects involving NLP, with a particular focus on <em>Multimodal Summarization with Multimodal Output (MSMO)</em>. I am dedicated to advancing this field through my research, aiming to develop more sophisticated and efficient summarization techniques.</p>
-      <p>Throughout my academic journey, I have been driven by a desire to understand and develop technologies that enhance our interaction with language and improve NLP capabilities. My experiences have equipped me with a strong foundation in NLP and a keen interest in contributing to its dynamic and rapidly evolving landscape. Recently, I have been further applying NLP with multimodal sensor data to healthcare for the elderly, leading an AI research team in this area.</p>
-      <p>My research interests include multimodal summarization, LLMs for scientific communication, multimodal sensing and time-series AI, constrained and expensive optimization, and privacy-preserving federated learning.</p>
+<header class="bar" id="siteHeader"><div class="bar-in">
+  <a class="brand" href="#top">Zusheng (Allen) Tan</a>
+  <nav class="top-nav" aria-label="Pages"><a class="nav-link" href="#top" aria-current="page">About me</a><a class="nav-link" href="projects/">Projects</a><a class="nav-link" href="publications/">Publications &amp; Lab</a></nav>
+  <div class="tools"><a class="cvlink" href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><button class="icon-btn" type="button" data-palette aria-label="Search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button><button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu" hidden></nav>
+</header>
+<main id="main">
+<header class="cover" id="top" data-art="streams"><canvas class="art" aria-hidden="true"></canvas><div class="cv-in"><div class="strap"><p>Chief AI Engineer · Hong Kong Goodfield AI · PhD, Lingnan University</p><p>December 2026</p></div><h1 class="mast"><span class="sr-only">Zusheng (Allen) Tan: About Me</span><span aria-hidden="true">Allen Tan</span></h1><ul class="lines"><li class="lead"><a href="#journey"><b>From one figure to the whole talk</b><span>Four models, one arc: CMT-Sum, Hier-SciSum, Uni-SciSum, LENS</span></a></li><li><a href="projects/#smart-toilet"><b>Smart Toilet</b><span>A public toilet that asks for repairs before anything breaks</span></a></li><li><a href="projects/#ai-for-kids"><b>AI for Kids</b><span>Primary pupils learning AI by playing games they built</span></a></li><li><a href="publications/#lab"><b>In the lab</b><span>Don't just read about it. Play with it.</span></a></li></ul><p class="oncover"><b>On the cover</b> BridgeNet, from my <a href="publications/#pub-coling25">Uni-SciSum paper</a>. Text, figures, video and audio pass through eight learnable queries and leave as one embedding a language model can read.</p></div></header>
+<div class="pg issue">
+  <aside class="contents"><div class="stick"><p class="c-title">Contents</p><nav id="sectionNav" aria-label="On this page"></nav><div class="c-links"><a class="plink plink-mail" href="mailto:allentan@ln.hk"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>allentan@ln.hk</span></a><a class="plink plink-scholar" href="https://scholar.google.com/citations?user=stTO7pwAAAAJ&amp;hl=en" target="_blank" rel="me noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Google Scholar</span></a><a class="plink plink-github" href="https://github.com/allent4n" target="_blank" rel="me noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a><a class="plink plink-orcid" href="https://orcid.org/0009-0003-0720-8576" target="_blank" rel="me noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg><span>ORCID</span></a><a class="plink plink-cv" href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="me noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg><span>CV (PDF)</span></a></div></div></aside>
+  <div class="article">
+    <section id="about" aria-label="About" class="s-about">
+      <figure class="por"><div class="medal"><svg class="dial" viewBox="-252 -252 504 504" aria-hidden="true"><circle r="232"/><circle r="222"/><circle r="250"/><path d="M232.0 0.0L247.0 0.0M231.8 10.1L236.8 10.3M231.1 20.2L236.1 20.7M230.0 30.3L235.0 30.9M228.5 40.3L238.3 42.0M226.5 50.2L231.4 51.3M224.1 60.0L228.9 61.3M221.3 69.8L226.0 71.3M218.0 79.3L227.4 82.8M214.3 88.8L219.0 90.7M210.3 98.0L214.8 100.2M205.8 107.1L210.2 109.4M200.9 116.0L213.9 123.5M195.7 124.7L199.9 127.3M190.0 133.1L194.1 135.9M184.1 141.2L188.0 144.3M177.7 149.1L185.4 155.6M171.0 156.7L174.7 160.1M164.0 164.0L167.6 167.6M156.7 171.0L160.1 174.7M149.1 177.7L155.6 185.4M141.2 184.1L144.3 188.0M133.1 190.0L135.9 194.1M124.7 195.7L127.3 199.9M116.0 200.9L123.5 213.9M107.1 205.8L109.4 210.2M98.0 210.3L100.2 214.8M88.8 214.3L90.7 219.0M79.3 218.0L82.8 227.4M69.8 221.3L71.3 226.0M60.0 224.1L61.3 228.9M50.2 226.5L51.3 231.4M40.3 228.5L42.0 238.3M30.3 230.0L30.9 235.0M20.2 231.1L20.7 236.1M10.1 231.8L10.3 236.8M0.0 232.0L0.0 247.0M-10.1 231.8L-10.3 236.8M-20.2 231.1L-20.7 236.1M-30.3 230.0L-30.9 235.0M-40.3 228.5L-42.0 238.3M-50.2 226.5L-51.3 231.4M-60.0 224.1L-61.3 228.9M-69.8 221.3L-71.3 226.0M-79.3 218.0L-82.8 227.4M-88.8 214.3L-90.7 219.0M-98.0 210.3L-100.2 214.8M-107.1 205.8L-109.4 210.2M-116.0 200.9L-123.5 213.9M-124.7 195.7L-127.3 199.9M-133.1 190.0L-135.9 194.1M-141.2 184.1L-144.3 188.0M-149.1 177.7L-155.6 185.4M-156.7 171.0L-160.1 174.7M-164.0 164.0L-167.6 167.6M-171.0 156.7L-174.7 160.1M-177.7 149.1L-185.4 155.6M-184.1 141.2L-188.0 144.3M-190.0 133.1L-194.1 135.9M-195.7 124.7L-199.9 127.3M-200.9 116.0L-213.9 123.5M-205.8 107.1L-210.2 109.4M-210.3 98.0L-214.8 100.2M-214.3 88.8L-219.0 90.7M-218.0 79.3L-227.4 82.8M-221.3 69.8L-226.0 71.3M-224.1 60.0L-228.9 61.3M-226.5 50.2L-231.4 51.3M-228.5 40.3L-238.3 42.0M-230.0 30.3L-235.0 30.9M-231.1 20.2L-236.1 20.7M-231.8 10.1L-236.8 10.3M-232.0 0.0L-247.0 0.0M-231.8 -10.1L-236.8 -10.3M-231.1 -20.2L-236.1 -20.7M-230.0 -30.3L-235.0 -30.9M-228.5 -40.3L-238.3 -42.0M-226.5 -50.2L-231.4 -51.3M-224.1 -60.0L-228.9 -61.3M-221.3 -69.8L-226.0 -71.3M-218.0 -79.3L-227.4 -82.8M-214.3 -88.8L-219.0 -90.7M-210.3 -98.0L-214.8 -100.2M-205.8 -107.1L-210.2 -109.4M-200.9 -116.0L-213.9 -123.5M-195.7 -124.7L-199.9 -127.3M-190.0 -133.1L-194.1 -135.9M-184.1 -141.2L-188.0 -144.3M-177.7 -149.1L-185.4 -155.6M-171.0 -156.7L-174.7 -160.1M-164.0 -164.0L-167.6 -167.6M-156.7 -171.0L-160.1 -174.7M-149.1 -177.7L-155.6 -185.4M-141.2 -184.1L-144.3 -188.0M-133.1 -190.0L-135.9 -194.1M-124.7 -195.7L-127.3 -199.9M-116.0 -200.9L-123.5 -213.9M-107.1 -205.8L-109.4 -210.2M-98.0 -210.3L-100.2 -214.8M-88.8 -214.3L-90.7 -219.0M-79.3 -218.0L-82.8 -227.4M-69.8 -221.3L-71.3 -226.0M-60.0 -224.1L-61.3 -228.9M-50.2 -226.5L-51.3 -231.4M-40.3 -228.5L-42.0 -238.3M-30.3 -230.0L-30.9 -235.0M-20.2 -231.1L-20.7 -236.1M-10.1 -231.8L-10.3 -236.8M-0.0 -232.0L-0.0 -247.0M10.1 -231.8L10.3 -236.8M20.2 -231.1L20.7 -236.1M30.3 -230.0L30.9 -235.0M40.3 -228.5L42.0 -238.3M50.2 -226.5L51.3 -231.4M60.0 -224.1L61.3 -228.9M69.8 -221.3L71.3 -226.0M79.3 -218.0L82.8 -227.4M88.8 -214.3L90.7 -219.0M98.0 -210.3L100.2 -214.8M107.1 -205.8L109.4 -210.2M116.0 -200.9L123.5 -213.9M124.7 -195.7L127.3 -199.9M133.1 -190.0L135.9 -194.1M141.2 -184.1L144.3 -188.0M149.1 -177.7L155.6 -185.4M156.7 -171.0L160.1 -174.7M164.0 -164.0L167.6 -167.6M171.0 -156.7L174.7 -160.1M177.7 -149.1L185.4 -155.6M184.1 -141.2L188.0 -144.3M190.0 -133.1L194.1 -135.9M195.7 -124.7L199.9 -127.3M200.9 -116.0L213.9 -123.5M205.8 -107.1L210.2 -109.4M210.3 -98.0L214.8 -100.2M214.3 -88.8L219.0 -90.7M218.0 -79.3L227.4 -82.8M221.3 -69.8L226.0 -71.3M224.1 -60.0L228.9 -61.3M226.5 -50.2L231.4 -51.3M228.5 -40.3L238.3 -42.0M230.0 -30.3L235.0 -30.9M231.1 -20.2L236.1 -20.7M231.8 -10.1L236.8 -10.3"/></svg><div class="medal-img"><picture><source srcset="assets/img/portrait.webp" type="image/webp"><img class="" src="assets/img/portrait.jpg" width="639" height="799" alt="Zusheng (Allen) Tan, wearing glasses and red and gold doctoral robes, seated in an auditorium at the Lingnan University graduation ceremony"></picture></div></div><figcaption>PhD graduation day at Lingnan University. <a href="publications/#pub-thesis">Read the thesis →</a></figcaption></figure>
+      <div class="opening"><p>Ciao~ My name is <strong>TAN Zusheng, Allen</strong>. I obtained an M.Sc. degree in Information Systems from the Department of Computer Science at Hong Kong Baptist University in 2019, and subsequently received my Ph.D. from <a href="https://www.ln.edu.hk/sds" target="_blank" rel="noopener"><strong><em>School of Data Science at Lingnan University, Hong Kong</em></strong></a> in 2025.</p></div>
+      <div class="cols"><p>I have been working in the research field including Information Systems (IS) and Federated Learning (FL) before. Currently, I am working with <a href="https://billy322.github.io/" target="_blank" rel="noopener"><strong><em>Prof. Billy Chiu</em></strong></a> on projects involving NLP, with a particular focus on <em>Multimodal Summarization with Multimodal Output (MSMO)</em>. I am dedicated to advancing this field through my research, aiming to develop more sophisticated and efficient summarization techniques.</p><p>Throughout my academic journey, I have been driven by a desire to understand and develop technologies that enhance our interaction with language and improve NLP capabilities. My experiences have equipped me with a strong foundation in NLP and a keen interest in contributing to its dynamic and rapidly evolving landscape. Recently, I have been further applying NLP with multimodal sensor data to healthcare for the elderly, leading an AI research team in this area.</p><p>My research interests include multimodal summarization, LLMs for scientific communication, multimodal sensing and time-series AI, constrained and expensive optimization, and privacy-preserving federated learning.</p></div>
     </section>
-
-    <!-- ============ News ============ -->
-    <section class="page-section" id="news" aria-labelledby="newsTitle">
-      <h2 id="newsTitle">News</h2>
-      <ol class="news-list" id="newsList"></ol>
-      <button type="button" class="linklike" id="newsMore" aria-expanded="false">Show all news</button>
+    <section id="news" aria-labelledby="newsTitle"><header class="sh"><span class="no" aria-hidden="true">1</span><h2 id="newsTitle">News</h2></header><ol class="brief"><li class="news-item is-new"><time datetime="2027-02">Feb 2027</time><p>Delighted to share that two papers (multimodal-based and federated learning-based) have been accepted to MiTA 2027. Looking forward to presenting them!</p></li>
+<li class="news-item is-new"><time datetime="2026-12">Dec 2026</time><p>Two papers on multimodal and sensor-based healthcare NLP systems have been accepted to BIBM 2026. See you in the conference! 🥳🥳🥳</p></li>
+<li class="news-item"><time datetime="2026-10">Oct 2026</time><p>Joined Hong Kong Goodfield Artificial Intelligence Limited as Chief AI Engineer, leading an AI research team on multimodal sensing for elderly care.</p></li>
+<li class="news-item"><time datetime="2026-06">Jun 2026</time><p>LENS (localize-then-summarize) published in Information Processing &amp; Management. <a href="publications/#pub-lens">See paper&nbsp;→</a></p></li>
+<li class="news-item"><time datetime="2026-06">Jun 2026</time><p>Two papers on constrained evolutionary optimization in the proceedings of IEEE CEC 2026. <a href="publications/#pub-cec26fuzzy">See paper&nbsp;→</a></p></li>
+<li class="news-item"><time datetime="2026-04">Apr 2026</time><p>Climate-risk spillover study of green bonds and energy markets out in Sustainability. <a href="publications/#pub-greenbonds">See paper&nbsp;→</a></p></li>
+<li class="news-item"><time datetime="2025-12">Dec 2025</time><p>My PhD thesis on scientific multimodal summarization is now online at Lingnan Digital Commons. <a href="publications/#pub-thesis">See paper&nbsp;→</a></p></li>
+<li class="news-item"><time datetime="2025-11">Nov 2025</time><p>MFG-SciSum (co-first author) published online in Information Sciences. <a href="publications/#pub-mfg">See paper&nbsp;→</a></p></li>
+<li class="news-item is-extra" hidden><time datetime="2025-10">Oct 2025</time><p>Started as a part-time Research Officer at Lingnan University, leading a research team on multimodal sensors.</p></li>
+<li class="news-item is-extra" hidden><time datetime="2025-10">Oct 2025</time><p>LiteFL (corresponding author) at ICEET 2025: federated learning sized for wearables. <a href="publications/#pub-litefl">See paper&nbsp;→</a></p></li>
+<li class="news-item is-extra" hidden><time datetime="2025-06">Jun 2025</time><p>Completed my PhD in Data Science at Lingnan University.</p></li>
+<li class="news-item is-extra" hidden><time datetime="2025">2025</time><p>Surrogate-assisted EA for equality and inequality constraints published in IEEE TEVC (corresponding author). <a href="publications/#pub-tevc25">See paper&nbsp;→</a></p></li>
+<li class="news-item is-extra" hidden><time datetime="2025-03">Mar 2025</time><p>Sci-PosterLayout and our poster generation approach published in Pattern Recognition. <a href="publications/#pub-poster">See paper&nbsp;→</a></p></li>
+<li class="news-item is-extra" hidden><time datetime="2025-01">Jan 2025</time><p>Presented Uni-SciSum at COLING 2025 (Industry Track) in Abu Dhabi. <a href="publications/#pub-coling25">See paper&nbsp;→</a></p></li>
+<li class="news-item is-extra" hidden><time datetime="2024-09">Sep 2024</time><p>Taught four sections of Generative AI as a full-time lecturer, with a course evaluation of 5.33 (department average 4.95, university 5.28).</p></li>
+<li class="news-item is-extra" hidden><time datetime="2024-12">Dec 2024</time><p>SMSMO and CMT-Sum published in Knowledge-Based Systems. <a href="publications/#pub-smsmo">See paper&nbsp;→</a></p></li>
+<li class="news-item is-extra" hidden><time datetime="2024-08">Aug 2024</time><p>FedLSTMA published in the Journal of Network and Computer Applications. <a href="publications/#pub-jnca24">See paper&nbsp;→</a></p></li>
+<li class="news-item is-extra" hidden><time datetime="2024-06">Jun 2024</time><p>Homophily graph networks for Airbnb trust at PACIS 2024; tri-objective DE at IEEE CEC 2024. <a href="publications/#pub-pacis24">See paper&nbsp;→</a></p></li></ol><button type="button" class="news-more" data-news-more aria-expanded="false">Show all news (18)</button></section>
+    <section id="research" aria-labelledby="researchTitle"><header class="sh"><span class="no" aria-hidden="true">2</span><h2 id="researchTitle">Research</h2><p class="stand">Four threads, one question: <em>how do machines make sense of messy, multimodal data?</em></p></header>
+      <div class="mosaic"><article class="facet res res-mms cut-tl"><canvas class="vis" data-vis="lens" role="img" aria-label="Drawing: four sections of a paper matched to four segments of a talk video"></canvas><div class="res-body"><div class="res-t"><h3>Multimodal summarization & LLMs</h3><span>6 papers</span></div><p>This is the thread of my PhD. CMT-Sum defined summarization with multimodal output. Hier-SciSum fused four modalities hierarchically. Uni-SciSum bridged frozen encoders to an LLM through BridgeNet, and LENS localizes the talk segment for each paper section before summarizing. Related work covers graph-based summarization (MFG-SciSum) and scientific poster generation (Sci-PosterLayout).</p><p class="res-links"><a href="#journey">Step through the journey →</a><a href="publications/?theme=mms#publications">Show papers</a></p></div></article><article class="facet res res-ec cut-br"><canvas class="vis" data-vis="evo" role="img" aria-label="Drawing: a population of candidate solutions climbing a contour map to four optima"></canvas><div class="res-body"><div class="res-t"><h3>Evolutionary computation</h3><span>7 papers</span></div><p>Highlights: an ε-constrained multiobjective DE with adaptive gradient-based repair (ASOC), AGM-DE for heat-pipe-constrained satellite IoT layouts (IoT-J), surrogate-assisted EAs for finding multiple optima (TETCI) and for equality plus inequality constraints (TEVC), and fuzzy-penalty and dual-population variants (CEC 2026).</p><p class="res-links"><a href="publications/#evolab">Try the Evolution Lab →</a><a href="publications/?theme=ec#publications">Show papers</a></p></div></article><article class="facet res res-fl cut-tr"><canvas class="vis" data-vis="fed" role="img" aria-label="Drawing: five sites sending encrypted updates to one server"></canvas><div class="res-body"><div class="res-t"><h3>Federated learning & IoT</h3><span>3 papers</span></div><p>FedLSTMA (JNCA) trains federated LSTM autoencoders for proactive maintenance of IoT-equipped public toilets across organisations, with FHE-protected updates and knowledge transfer to newly built facilities. LiteFL (ICEET 2025) splits models so wearables run only lightweight modules.</p><p class="res-links"><a href="publications/#fedsim">Run a federated round →</a><a href="publications/?theme=fl#publications">Show papers</a></p></div></article><article class="facet res res-ds cut-bl"><canvas class="vis" data-vis="graph" role="img" aria-label="Drawing: a graph of hosts and guests with weighted links"></canvas><div class="res-body"><div class="res-t"><h3>Graphs & applied data science</h3><span>2 papers</span></div><p>A heterogeneous graph attention network over a heterogeneous information graph predicts user trustworthiness on Airbnb from social cues such as host–guest homophily (PACIS 2024). Quantile VAR and quantile-on-quantile regression show how climate-risk shocks amplify spillovers between energy markets and green bonds (Sustainability 2026).</p><p class="res-links"><a href="publications/?theme=ds#publications">Show papers</a></p></div></article></div>
     </section>
-
-    <!-- ============ Research ============ -->
-    <section class="page-section" id="research" aria-labelledby="researchTitle">
-      <h2 id="researchTitle">Research</h2>
-      <p>Four threads, one question: <em>how do machines make sense of messy, multimodal data?</em></p>
-
-      <h3 class="theme-h" style="--tc: var(--t1)"><span class="theme-dot" aria-hidden="true"></span>Multimodal summarization &amp; LLMs <span class="theme-count" data-theme-count="mms"></span></h3>
-      <p>This is the thread of my PhD. CMT-Sum defined summarization with multimodal output. Hier-SciSum fused four modalities hierarchically. Uni-SciSum bridged frozen encoders to an LLM through BridgeNet, and LENS localizes the talk segment for each paper section before summarizing. Related work covers graph-based summarization (MFG-SciSum) and scientific poster generation (Sci-PosterLayout).</p>
-      <p class="theme-links"><a href="#journey">Step through the journey →</a> <a href="publications/?theme=mms#publications">Show papers</a></p>
-
-      <h3 class="theme-h" style="--tc: var(--t2)"><span class="theme-dot" aria-hidden="true"></span>Evolutionary computation <span class="theme-count" data-theme-count="ec"></span></h3>
-      <p>Highlights: an ε-constrained multiobjective DE with adaptive gradient-based repair (ASOC), AGM-DE for heat-pipe-constrained satellite IoT layouts (IoT-J), surrogate-assisted EAs for finding multiple optima (TETCI) and for equality plus inequality constraints (TEVC), and fuzzy-penalty and dual-population variants (CEC 2026).</p>
-      <p class="theme-links"><a href="publications/#evolab">Try the Evolution Lab →</a> <a href="publications/?theme=ec#publications">Show papers</a></p>
-
-      <h3 class="theme-h" style="--tc: var(--t3)"><span class="theme-dot" aria-hidden="true"></span>Federated learning &amp; IoT <span class="theme-count" data-theme-count="fl"></span></h3>
-      <p>FedLSTMA (JNCA) trains federated LSTM autoencoders for proactive maintenance of IoT-equipped public toilets across organisations, with FHE-protected updates and knowledge transfer to newly built facilities. LiteFL (ICEET 2025) splits models so wearables run only lightweight modules.</p>
-      <p class="theme-links"><a href="publications/#fedsim">Run a federated round →</a> <a href="publications/?theme=fl#publications">Show papers</a></p>
-
-      <h3 class="theme-h" style="--tc: var(--t4)"><span class="theme-dot" aria-hidden="true"></span>Graphs &amp; applied data science <span class="theme-count" data-theme-count="ds"></span></h3>
-      <p>A heterogeneous graph attention network over a heterogeneous information graph predicts user trustworthiness on Airbnb from social cues such as host–guest homophily (PACIS 2024). Quantile VAR and quantile-on-quantile regression show how climate-risk shocks amplify spillovers between energy markets and green bonds (Sustainability 2026).</p>
-      <p class="theme-links"><a href="publications/?theme=ds#publications">Show papers</a></p>
-    </section>
-
-    <!-- ============ Journey ============ -->
-    <section class="page-section" id="journey" aria-labelledby="journeyTitle">
-      <h2 id="journeyTitle">The summarization journey</h2>
-      <p>From one figure to the whole talk: <em>four models, one arc.</em> Each model removed a limitation of the one before. Step through them to see which inputs each one reads, what it outputs, and the key idea that made it work.</p>
-
-      <div class="journey card" id="journeyRoot">
+    <section id="journey" aria-labelledby="journeyTitle" class="s-journey"><header class="sh"><span class="no" aria-hidden="true">3</span><h2 id="journeyTitle">The summarization journey</h2><p class="stand">From one figure to the whole talk: <em>four models, one arc.</em> Each model removed a limitation of the one before. Step through them to see which inputs each one reads, what it outputs, and the key idea that made it work.</p></header><div class="cq"><div class="journey card" id="journeyRoot">
         <div class="journey-steps" role="tablist" aria-label="Models in the journey" id="journeySteps"></div>
         <div class="journey-body">
           <div class="journey-diagram" id="journeyDiagram" role="region" aria-label="Model diagram" tabindex="0"></div>
           <div class="journey-detail" id="journeyDetail" role="tabpanel" aria-live="polite"></div>
         </div>
         <div class="journey-nav">
-          <button type="button" class="icon-btn" id="journeyPrev" aria-label="Previous model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="icon-btn" id="journeyPrev" aria-label="Previous model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
           <span class="journey-count" id="journeyCount">1 / 4</span>
-          <button type="button" class="icon-btn" id="journeyNext" aria-label="Next model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="icon-btn" id="journeyNext" aria-label="Next model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
         </div>
-      </div>
-
-    </section>
-
-    <!-- ============ Awards & service ============ -->
-    <section class="page-section" id="awards" aria-labelledby="awardsTitle">
-      <h2 id="awardsTitle">Awards &amp; service</h2>
-      <h3>Awards</h3>
-      <ul class="entry-list">
-        <li><p class="entry-what"><strong>First Prize in Data Visualization</strong>, University of Perugia, Italy</p><p class="entry-when">2019</p></li>
-        <li><p class="entry-what"><strong>Merit Scholarship</strong>, Hong Kong Baptist University</p><p class="entry-when">2019</p></li>
-      </ul>
-      <h3>Teaching</h3>
-      <ul class="entry-list">
-        <li>
-          <p class="entry-what"><strong>Lecturer</strong> (full-time), Generative AI</p>
-          <p class="entry-when">Sep – Nov 2024</p>
-          <p class="entry-note">Four sections covering core AI principles, LLM fundamentals, prompt engineering and responsible AI use. Course evaluation (CTLE) 5.33, above the department (4.95) and university (5.28) averages.</p>
-        </li>
-        <li>
-          <p class="entry-what"><strong>Teaching Assistant</strong></p>
-          <p class="entry-when">Sep 2021 – Jun 2024</p>
-          <p class="entry-note">Labs, office hours, grading and project mentoring for Business Basics, Information Systems Management and AI.</p>
-        </li>
-      </ul>
-      <h3>Journal reviewer</h3>
-      <ul class="plain">
-        <li>Expert Systems with Applications</li>
-        <li>Journal of Network and Computer Applications</li>
-        <li>Ain Shams Engineering Journal</li>
-        <li>Computers &amp; Operations Research</li>
-      </ul>
-    </section>
-
-    <!-- ============ Experience ============ -->
-    <section class="page-section" id="experience" aria-labelledby="expTitle">
-      <h2 id="expTitle">Experience</h2>
-      <ul class="entry-list">
-        <li>
-          <p class="entry-what"><strong>Chief AI Engineer</strong>, Hong Kong Goodfield Artificial Intelligence Limited</p>
-          <p class="entry-when">Oct 2026 – now</p>
-          <p class="entry-note">Managing an AI research team focused on multimodal sensing for elderly care.</p>
-        </li>
-        <li>
-          <p class="entry-what"><strong>Research Officer</strong> (part-time), Lingnan University</p>
-          <p class="entry-when">Oct 2025 – Sep 2026</p>
-          <p class="entry-note">Led a research team working on multimodal sensors.</p>
-        </li>
-        <li>
-          <p class="entry-what"><strong>Student Helper</strong> (part-time), Lingnan University</p>
-          <p class="entry-when">May 2021 – Dec 2023</p>
-          <p class="entry-note">Designed and assisted AI classes for primary-school students, funded by the Hong Kong Education Bureau. <a class="cv-more" href="projects/#ai-for-kids">AI for Kids →</a></p>
-        </li>
-        <li>
-          <p class="entry-what"><strong>Research Assistant</strong>, Lingnan University</p>
-          <p class="entry-when">Oct 2019 – Mar 2021</p>
-          <p class="entry-note">Smart Toilet, an IoT-based predictive-maintenance solution funded by the HKSAR Government. <a class="cv-more" href="projects/#smart-toilet">Project page →</a></p>
-        </li>
-      </ul>
-      <div class="cv-actions">
-        <a class="btn btn-primary btn-sm" href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>
-          Download CV (PDF)
-        </a>
-      </div>
-    </section>
-  </main>
-    <footer class="site-footer">
-      <p>© 2026 Zusheng (Allen) Tan · Hand-built with HTML, CSS &amp; vanilla JS · No trackers, no cookies</p>
-      <p class="footer-meta">Last updated <span id="updated">December 2026</span> · Press <kbd>?</kbd> for shortcuts · <a href="#top">Back to top ↑</a></p>
-    </footer>
+      </div></div></section>
+    <section id="awards" aria-labelledby="awardsTitle"><header class="sh"><span class="no" aria-hidden="true">4</span><h2 id="awardsTitle">Awards &amp; service</h2></header>
+      <div class="aw">
+        <div><h3>Awards</h3><p><b>First Prize in Data Visualization</b><br>University of Perugia, Italy, 2019</p><p><b>Merit Scholarship</b><br>Hong Kong Baptist University, 2019</p><h3>Journal reviewer</h3><ul><li>Expert Systems with Applications</li><li>Journal of Network and Computer Applications</li><li>Ain Shams Engineering Journal</li><li>Computers &amp; Operations Research</li></ul></div>
+        <div><h3>Teaching</h3><p><b>Lecturer</b> (full-time), Generative AI<br><i>Sep – Nov 2024</i></p><p>Four sections covering core AI principles, LLM fundamentals, prompt engineering and responsible AI use. Course evaluation (CTLE) 5.33, above the department (4.95) and university (5.28) averages.</p><p><b>Teaching Assistant</b> <br><i>Sep 2021 – Jun 2024</i></p><p>Labs, office hours, grading and project mentoring for Business Basics, Information Systems Management and AI.</p></div>
+      </div></section>
+    <section id="experience" aria-labelledby="experienceTitle"><header class="sh"><span class="no" aria-hidden="true">5</span><h2 id="experienceTitle">Experience</h2></header>
+      <table class="book"><thead><tr><th scope="col">When</th><th scope="col">Position</th><th scope="col">Work</th></tr></thead><tbody>
+      <tr><td>Oct 2026 – now</td><td><b>Chief AI Engineer</b><br>Hong Kong Goodfield Artificial Intelligence Limited</td><td>Managing an AI research team focused on multimodal sensing for elderly care.</td></tr><tr><td>Oct 2025 – Sep 2026</td><td><b>Research Officer</b><br>(part-time), Lingnan University</td><td>Led a research team working on multimodal sensors.</td></tr><tr><td>May 2021 – Dec 2023</td><td><b>Student Helper</b><br>(part-time), Lingnan University</td><td>Designed and assisted AI classes for primary-school students, funded by the Hong Kong Education Bureau. <a class="cv-more" href="projects/#ai-for-kids">AI for Kids →</a></td></tr><tr><td>Oct 2019 – Mar 2021</td><td><b>Research Assistant</b><br>Lingnan University</td><td>Smart Toilet, an IoT-based predictive-maintenance solution funded by the HKSAR Government. <a class="cv-more" href="projects/#smart-toilet">Project page →</a></td></tr></tbody></table>
+      <a class="btn btn-primary dl" href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>Download CV (PDF)</a></section>
   </div>
-</div>
-
-  <!-- Command palette -->
-  <dialog class="palette" id="palette" aria-label="Search and commands">
+</div></main>
+<footer class="colophon"><div class="pg"><p class="cm" aria-hidden="true">Allen Tan</p><div class="cl"><a class="plink plink-mail" href="mailto:allentan@ln.hk"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>allentan@ln.hk</span></a><a class="plink plink-scholar" href="https://scholar.google.com/citations?user=stTO7pwAAAAJ&amp;hl=en" target="_blank" rel="me noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Google Scholar</span></a><a class="plink plink-github" href="https://github.com/allent4n" target="_blank" rel="me noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a><a class="plink plink-orcid" href="https://orcid.org/0009-0003-0720-8576" target="_blank" rel="me noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg><span>ORCID</span></a><a class="plink plink-cv" href="assets/cv/Zusheng-Tan-CV.pdf" target="_blank" rel="me noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg><span>CV (PDF)</span></a></div><div class="cs"><p>© 2026 Zusheng (Allen) Tan · Hand-built with HTML, CSS &amp; vanilla JS · No trackers, no cookies</p><p>Last updated December 2026 · Press <kbd>?</kbd> for shortcuts · <a href="#top">Back to top ↑</a></p></div></div></footer>
+<dialog class="palette" id="palette" aria-label="Search and commands">
     <div class="palette-box">
       <div class="palette-input">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
         <input type="text" id="paletteInput" placeholder="Jump to a section, paper or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
         <kbd>esc</kbd>
       </div>
@@ -290,38 +85,47 @@
       <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></div>
     </div>
   </dialog>
-
-  <!-- Figure lightbox -->
-  <dialog class="modal modal-wide" id="figDialog" aria-labelledby="figTitle">
+<dialog class="modal" id="bibDialog" aria-labelledby="bibTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="bibTitle">BibTeX</h3>
+        <button type="button" class="icon-btn" data-close="" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      </div>
+      <pre class="bib-pre" id="bibPre" tabindex="0"></pre>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="bibCopy">Copy BibTeX</button>
+        <button type="button" class="btn btn-sm" id="bibCiteCopy">Copy formatted citation</button>
+      </div>
+    </div>
+  </dialog>
+<dialog class="modal modal-wide" id="figDialog" aria-labelledby="figTitle">
     <div class="modal-box">
       <div class="modal-head">
         <h3 id="figTitle">Figure</h3>
-        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button type="button" class="icon-btn" data-close="" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
       </div>
       <figure class="fig-frame"><img id="figImg" alt=""><figcaption id="figCap"></figcaption></figure>
     </div>
   </dialog>
-
-  <!-- Shortcuts -->
-  <dialog class="modal" id="keysDialog" aria-labelledby="keysTitle">
+<dialog class="modal" id="keysDialog" aria-labelledby="keysTitle">
     <div class="modal-box">
       <div class="modal-head">
         <h3 id="keysTitle">Keyboard shortcuts</h3>
-        <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button type="button" class="icon-btn" data-close="" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
       </div>
       <dl class="keys">
         <div><dt><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>K</kbd></dt><dd>Search sections, papers and actions</dd></div>
-        <div><dt><kbd>T</kbd></dt><dd>Toggle light / dark</dd></div>
+        <div><dt><kbd>/</kbd></dt><dd>Search publications</dd></div>
+        
         <div><dt><kbd>?</kbd></dt><dd>This help</dd></div>
       </dl>
     </div>
   </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="assets/js/data.js" defer></script>
-  <script src="assets/js/core.js" defer></script>
-  <script src="assets/js/news.js" defer></script>
-  <script src="assets/js/journey.js" defer></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/journey.js" defer></script>
+<script src="assets/js/design.js" defer></script>
 </body>
 </html>
